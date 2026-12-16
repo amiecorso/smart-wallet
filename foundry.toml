@@ -13,3 +13,7 @@ solc_version = "0.8.23"
 [fmt]
 sort_imports = true
 wrap_comments = true
+
+[lint]
+# forge lint cannot parse Yul objects
+ignore = ["src/frames/FrameOps.yul"]
