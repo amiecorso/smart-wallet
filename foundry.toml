@@ -2,6 +2,8 @@
 src = "src"
 out = "out"
 libs = ["lib"]
+# tests deploy the compiled Yul helper from its artifact
+fs_permissions = [{ access = "read", path = "./out" }]
 
 [profile.deploy]
 optimizer = true
@@ -15,5 +17,5 @@ sort_imports = true
 wrap_comments = true
 
 [lint]
-# forge lint cannot parse Yul objects
-ignore = ["src/frames/FrameOps.yul"]
+# forge lint cannot parse Yul objects (src/frames/FrameOps.yul); run `forge lint` on Solidity files directly
+lint_on_build = false

@@ -1,0 +1,8 @@
+runtime: 181 bytes
+EIP-8141 instructions, in code order: ['TXPARAM', 'FRAMEPARAM', 'HASCLAIM', 'APPROVE']
+state or call instructions: none
+  pc 140: ... 0x56 0x5b PUSH0 0x81 -> TXPARAM
+  pc 151: ... 0x5b PUSH0 0x82 0x82 -> FRAMEPARAM
+  pc 164: ... PUSH0 0x83 0x83 0x83 -> HASCLAIM
+  pc 177: ... 0x5b 0x80 PUSH0 PUSH0 -> APPROVE
+OK

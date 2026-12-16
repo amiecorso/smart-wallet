@@ -6,7 +6,7 @@ import "./SmartWalletTestBase.sol";
 contract TestExecuteWithoutChainIdValidation is SmartWalletTestBase {
     bytes[] calls;
 
-    function setUp() public override {
+    function setUp() public virtual override {
         super.setUp();
         userOpNonce = account.REPLAYABLE_NONCE_KEY() << 64;
         userOpCalldata = abi.encodeWithSelector(CoinbaseSmartWallet.executeWithoutChainIdValidation.selector);

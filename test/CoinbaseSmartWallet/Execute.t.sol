@@ -5,7 +5,7 @@ import {MockTarget} from "../mocks/MockTarget.sol";
 import "./SmartWalletTestBase.sol";
 
 contract TestExecuteWithoutChainIdValidation is SmartWalletTestBase {
-    function setUp() public override {
+    function setUp() public virtual override {
         userOpCalldata = abi.encodeWithSelector(CoinbaseSmartWallet.execute.selector);
         super.setUp();
     }
