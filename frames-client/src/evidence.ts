@@ -2,9 +2,9 @@
 
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { size } from 'viem'
-import type { Devnet } from './devnet'
-import { Mode, type FrameTx } from './frameTx'
+import { size, type Hex } from 'viem'
+import type { Devnet, FrameReceipt } from './devnet'
+import { computeSigHash, encodeFrameTx, intrinsicGas, maxGas, Mode, type FrameTx } from './frameTx'
 
 const EVIDENCE_ROOT = join(import.meta.dir, '..', '..', 'docs', 'frames-prototype', 'evidence')
 const MODE_NAMES = ['DEFAULT', 'VERIFY', 'SENDER', 'PROOF']
@@ -28,6 +28,21 @@ export function describeFrameTx(tx: FrameTx) {
       dataBytes: size(frame.data),
       data: frame.mode === Mode.PROOF && frame.data.length > 400 ? `${frame.data.slice(0, 400)}…` : frame.data,
     })),
+  }
+}
+
+/** The record of a mined frame transaction. Throws unless every frame succeeded. */
+export function frameTxRecord(tx: FrameTx, hash: Hex, receipt: FrameReceipt) {
+  const statuses = receipt.frameReceipts.map((frame) => Number(frame.status))
+  if (statuses.some((status) => status !== 1)) throw new Error(`frame transaction ${hash}: frame statuses ${statuses}`)
+  return {
+    transactionHash: hash,
+    signatureHash: computeSigHash(tx),
+    encodedBytes: size(encodeFrameTx(tx)),
+    intrinsicGas: intrinsicGas(tx),
+    maxGas: maxGas(tx),
+    transaction: describeFrameTx(tx),
+    receipt,
   }
 }
 

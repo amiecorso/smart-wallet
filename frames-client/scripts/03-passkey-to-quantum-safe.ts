@@ -10,9 +10,9 @@
 //     bun run scripts/03-passkey-to-quantum-safe.ts
 
 import { concat, encodeFunctionData, keccak256, parseEther, size, toHex, type Address, type Hex } from 'viem'
-import { connect, sendFrameTx, type FrameReceipt } from '../src/devnet'
-import { describeFrameTx, saveEvidence } from '../src/evidence'
-import { computeSigHash, encodeFrameTx, intrinsicGas, type Frame, type FrameTx } from '../src/frameTx'
+import { connect, sendFrameTx } from '../src/devnet'
+import { frameTxRecord, saveEvidence } from '../src/evidence'
+import type { Frame, FrameTx } from '../src/frameTx'
 import {
   leanSphincsProofFrame,
   leanSphincsPublicKey,
@@ -51,19 +51,6 @@ const leanSphincsKey = leanSphincsPublicKey(seed)
 const setData = (text: string) => encodeFunctionData({ abi: targetAbi, functionName: 'setData', args: [toHex(text)] })
 const targetDataHash = () => read<Hex>(devnet, stack.target, targetAbi, 'datahash')
 
-function frameSummary(tx: FrameTx, hash: Hex, receipt: FrameReceipt) {
-  const statuses = receipt.frameReceipts.map((frame) => Number(frame.status))
-  if (statuses.some((status) => status !== 1)) throw new Error(`frame transaction ${hash}: frame statuses ${statuses}`)
-  return {
-    transactionHash: hash,
-    signatureHash: computeSigHash(tx),
-    encodedBytes: size(encodeFrameTx(tx)),
-    intrinsicGas: intrinsicGas(tx),
-    transaction: describeFrameTx(tx),
-    receipt,
-  }
-}
-
 async function userOpAs(passkey: Passkey, account: Address, callData: Hex) {
   const { userOp, hash } = await buildUserOp(devnet, stack, account, callData)
   userOp.signature = passkeyOwnerSignature(0n, passkey, hash)
@@ -73,7 +60,7 @@ async function userOpAs(passkey: Passkey, account: Address, callData: Hex) {
 async function frameTx(account: Address, ownerIndex: bigint, proof: Frame, signWith: (tx: FrameTx) => FrameTx, calls: FrameCall[]) {
   const tx = signWith(await walletFrameTx(devnet, account, ownerIndex, proof, calls))
   const { hash, receipt } = await sendFrameTx(devnet, tx)
-  return frameSummary(tx, hash, receipt)
+  return frameTxRecord(tx, hash, receipt)
 }
 
 const leanSphincsFrameTx = (account: Address, ownerIndex: bigint, calls: FrameCall[]) =>

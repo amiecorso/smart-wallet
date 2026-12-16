@@ -5,9 +5,8 @@
 
 import { encodeAbiParameters, encodeFunctionData, keccak256, parseEther, toHex, type Hex } from 'viem'
 import { generatePrivateKey, privateKeyToAccount } from 'viem/accounts'
-import { connect, sendFrameTx, type FrameReceipt } from '../src/devnet'
-import { describeFrameTx, saveEvidence } from '../src/evidence'
-import { computeSigHash, type FrameTx } from '../src/frameTx'
+import { connect, sendFrameTx } from '../src/devnet'
+import { frameTxRecord, saveEvidence } from '../src/evidence'
 import { secp256k1ProofFrame, signSecp256k1Proof } from '../src/proofs'
 import {
   accountState,
@@ -39,18 +38,12 @@ const steps: object[] = []
 const setData = (text: string) => encodeFunctionData({ abi: targetAbi, functionName: 'setData', args: [toHex(text)] })
 const targetDataHash = () => read<Hex>(devnet, stack.target, targetAbi, 'datahash')
 
-function frameSummary(tx: FrameTx, hash: Hex, receipt: FrameReceipt) {
-  const statuses = receipt.frameReceipts.map((frame) => Number(frame.status))
-  if (statuses.some((status) => status !== 1)) throw new Error(`frame transaction ${hash}: frame statuses ${statuses}`)
-  return { transactionHash: hash, signatureHash: computeSigHash(tx), transaction: describeFrameTx(tx), receipt }
-}
-
 /** Sends a frame transaction from the account, signed by the address owner at `ownerIndex`. */
 async function frameTxAs(ownerIndex: bigint, key: Hex, calls: Parameters<typeof walletFrameTx>[4]) {
   const unsigned = await walletFrameTx(devnet, account.address, ownerIndex, secp256k1ProofFrame(privateKeyToAccount(key).address), calls)
   const tx = await signSecp256k1Proof(unsigned, 0, key)
   const { hash, receipt } = await sendFrameTx(devnet, tx)
-  return frameSummary(tx, hash, receipt)
+  return frameTxRecord(tx, hash, receipt)
 }
 
 // 1. A v1 account with one address owner, created by the v1 factory.
