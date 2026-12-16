@@ -31,25 +31,25 @@ Nothing here is audited or intended for mainnet. It runs with throwaway keys and
 
 ## On the public devnet
 
-Every step below is in [`docs/frames-prototype/evidence/hegota-devnet-0/`](docs/frames-prototype/evidence/hegota-devnet-0/) with its frames and receipt. Gas matched the local node on every transaction.
+Every step below is in [`docs/frames-prototype/evidence/hegota-devnet-0/`](docs/frames-prototype/evidence/hegota-devnet-0/) with its frames and receipt. Every frame used the same execution and state gas as on the local node. Totals differ by at most 12 gas, where the keys in a transaction's data have a different number of zero bytes.
 
 | Step | Account | Transaction | Gas |
 | --- | --- | --- | --- |
 | First frame transaction, minimal account | `0x1d68c9bf55b3b551d4dd150c341e9ea88a616429` | [`0xb7357517…b9109483`](https://dora.hegota-devnet-0.ethpandaops.io/tx/0xb7357517f32e729876c3431fe8a66a4fd9e4aa0678011200e095e53fb9109483) | 214,890 |
 | Created as a v1 account | `0x068AF24CfDEdD051F18b3b610dBa8dA629DD7993` | [`0xf8087bb0…1cfa011f`](https://dora.hegota-devnet-0.ethpandaops.io/tx/0xf8087bb00f48b872a4dedba46a876a43bffaf52ffd5c04c797224ccd1cfa011f) |  |
-| Upgraded to the frames implementation by a useroperation | `0x068AF24CfDEdD051F18b3b610dBa8dA629DD7993` | [`0x1d984354…c23a9189`](https://dora.hegota-devnet-0.ethpandaops.io/tx/0x1d984354bd51d4130702b7fdd4ad0168b97cb2bb562c615483a661ffc23a9189) | 281,937 (UserOperation) |
+| Upgraded to the frames implementation by a UserOperation | `0x068AF24CfDEdD051F18b3b610dBa8dA629DD7993` | [`0x1d984354…c23a9189`](https://dora.hegota-devnet-0.ethpandaops.io/tx/0x1d984354bd51d4130702b7fdd4ad0168b97cb2bb562c615483a661ffc23a9189) | 281,937 (UserOperation) |
 | Called a contract through a frame transaction | `0x068AF24CfDEdD051F18b3b610dBa8dA629DD7993` | [`0xe32ee302…9b32fb7a`](https://dora.hegota-devnet-0.ethpandaops.io/tx/0xe32ee302cdeea55bba4d9163d32633aba7a158d39f041abf661ba8009b32fb7a) | 257,936 |
-| Added owner b through a frame transaction signed by owner a | `0x068AF24CfDEdD051F18b3b610dBa8dA629DD7993` | [`0x33c9b448…d39e86a3`](https://dora.hegota-devnet-0.ethpandaops.io/tx/0x33c9b44857960c8886a8775a5f62ecdcc257afa6939e209e8d32af0dd39e86a3) | 382,747 |
-| Removed owner a through a frame transaction signed by owner b | `0x068AF24CfDEdD051F18b3b610dBa8dA629DD7993` | [`0x841e1f08…130d1a84`](https://dora.hegota-devnet-0.ethpandaops.io/tx/0x841e1f08ab2a9d36f0471b1bdbb1f7d2cbda2935b422a084a0fa9a0b130d1a84) | 155,711 |
-| Called a contract through a useroperation signed by owner b | `0x068AF24CfDEdD051F18b3b610dBa8dA629DD7993` | [`0xee203fe1…58347d66`](https://dora.hegota-devnet-0.ethpandaops.io/tx/0xee203fe148ac404bbdde6ab91ee35d7f4e6e6782615590ebbfa6d76e58347d66) | 194,520 (UserOperation) |
+| Added owner B through a frame transaction signed by owner A | `0x068AF24CfDEdD051F18b3b610dBa8dA629DD7993` | [`0x33c9b448…d39e86a3`](https://dora.hegota-devnet-0.ethpandaops.io/tx/0x33c9b44857960c8886a8775a5f62ecdcc257afa6939e209e8d32af0dd39e86a3) | 382,747 |
+| Removed owner A through a frame transaction signed by owner B | `0x068AF24CfDEdD051F18b3b610dBa8dA629DD7993` | [`0x841e1f08…130d1a84`](https://dora.hegota-devnet-0.ethpandaops.io/tx/0x841e1f08ab2a9d36f0471b1bdbb1f7d2cbda2935b422a084a0fa9a0b130d1a84) | 155,711 |
+| Called a contract through a UserOperation signed by owner B | `0x068AF24CfDEdD051F18b3b610dBa8dA629DD7993` | [`0xee203fe1…58347d66`](https://dora.hegota-devnet-0.ethpandaops.io/tx/0xee203fe148ac404bbdde6ab91ee35d7f4e6e6782615590ebbfa6d76e58347d66) | 194,520 (UserOperation) |
 | Created a v1 account whose only owner is a passkey | `0xb8855326dA0895224343d4161bdd8da2801255E1` | [`0xade8689b…ad1d8e77`](https://dora.hegota-devnet-0.ethpandaops.io/tx/0xade8689b0b8496d19dee6c35bad483ec44a980b28a78331b9121ae2bad1d8e77) |  |
 | A frame transaction from the v1 account is refused | `0xb8855326dA0895224343d4161bdd8da2801255E1` | never included |  |
-| One useroperation signed by the passkey upgraded the account and added the leansphincs owner | `0xb8855326dA0895224343d4161bdd8da2801255E1` | [`0xee6a2acc…9222d665`](https://dora.hegota-devnet-0.ethpandaops.io/tx/0xee6a2accbd7b2c6e8d38e1eb8b482c44e79c940e4b064c66b3ac65eb9222d665) | 752,567 (UserOperation) |
-| The leansphincs owner sent a frame transaction | `0xb8855326dA0895224343d4161bdd8da2801255E1` | [`0x4fc5e2ab…a4915834`](https://dora.hegota-devnet-0.ethpandaops.io/tx/0x4fc5e2ab0b4f7234a521f800a8eb44cb2797ff7bb44eb5d0accb0377a4915834) | 589,600 |
+| One UserOperation signed by the passkey upgraded the account and added the leanSPHINCS owner | `0xb8855326dA0895224343d4161bdd8da2801255E1` | [`0xee6a2acc…9222d665`](https://dora.hegota-devnet-0.ethpandaops.io/tx/0xee6a2accbd7b2c6e8d38e1eb8b482c44e79c940e4b064c66b3ac65eb9222d665) | 752,567 (UserOperation) |
+| The leanSPHINCS owner sent a frame transaction | `0xb8855326dA0895224343d4161bdd8da2801255E1` | [`0x4fc5e2ab…a4915834`](https://dora.hegota-devnet-0.ethpandaops.io/tx/0x4fc5e2ab0b4f7234a521f800a8eb44cb2797ff7bb44eb5d0accb0377a4915834) | 589,600 |
 | Created a v1 account whose only owner is a passkey | `0x274c705CadC4f6d0aC66DECd3B8593ea14Cf0Dd1` | [`0x96055ef6…3539ad13`](https://dora.hegota-devnet-0.ethpandaops.io/tx/0x96055ef6770a2c72a19e29546daa069199c0cf39bb00b06e72cd69073539ad13) |  |
-| A useroperation signed by the passkey upgraded the account | `0x274c705CadC4f6d0aC66DECd3B8593ea14Cf0Dd1` | [`0xe9ec279a…970c6e3c`](https://dora.hegota-devnet-0.ethpandaops.io/tx/0xe9ec279a0dcfc29ccb49e715bef97e6d775fce754a88f0839dfa3fac970c6e3c) | 294,139 (UserOperation) |
-| A frame transaction signed by the passkey, through the verifier contract, added the leansphincs owner | `0x274c705CadC4f6d0aC66DECd3B8593ea14Cf0Dd1` | [`0x6d6d295a…e0f421be`](https://dora.hegota-devnet-0.ethpandaops.io/tx/0x6d6d295a119e59f23b49134ec77b84f087b920736c145f8761b9b662e0f421be) | 529,828 |
-| The leansphincs owner removed the passkey through a frame transaction | `0x274c705CadC4f6d0aC66DECd3B8593ea14Cf0Dd1` | [`0xb65bd425…e6082a6c`](https://dora.hegota-devnet-0.ethpandaops.io/tx/0xb65bd42587b96763ebf0e0093b82050e23a7b8469a9876439648e209e6082a6c) | 494,496 |
+| A UserOperation signed by the passkey upgraded the account | `0x274c705CadC4f6d0aC66DECd3B8593ea14Cf0Dd1` | [`0xe9ec279a…970c6e3c`](https://dora.hegota-devnet-0.ethpandaops.io/tx/0xe9ec279a0dcfc29ccb49e715bef97e6d775fce754a88f0839dfa3fac970c6e3c) | 294,139 (UserOperation) |
+| A frame transaction signed by the passkey, through the verifier contract, added the leanSPHINCS owner | `0x274c705CadC4f6d0aC66DECd3B8593ea14Cf0Dd1` | [`0x6d6d295a…e0f421be`](https://dora.hegota-devnet-0.ethpandaops.io/tx/0x6d6d295a119e59f23b49134ec77b84f087b920736c145f8761b9b662e0f421be) | 529,828 |
+| The leanSPHINCS owner removed the passkey through a frame transaction | `0x274c705CadC4f6d0aC66DECd3B8593ea14Cf0Dd1` | [`0xb65bd425…e6082a6c`](https://dora.hegota-devnet-0.ethpandaops.io/tx/0xb65bd42587b96763ebf0e0093b82050e23a7b8469a9876439648e209e6082a6c) | 494,496 |
 
 What the public devnet added to the local run:
 
