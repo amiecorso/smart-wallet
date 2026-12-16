@@ -4,7 +4,7 @@ import { expect, test } from 'bun:test'
 import { frameGasUsed, type FrameReceiptEntry } from '../src/devnet'
 
 const shapes: Record<string, FrameReceiptEntry> = {
-  'besu and erigon': { status: '0x1', gasUsed: ['0x6f24', '0x2fd00'], logs: [] },
+  erigon: { status: '0x1', gasUsed: ['0x6f24', '0x2fd00'], logs: [] },
   reth: { status: '0x1', gasUsed: '0x36c24', executionGasUsed: '0x6f24', stateGasUsed: '0x2fd00', logs: [] },
   nimbus: { status: '0x1', gasUsed: '0x6f24', stateGasUsed: '0x2fd00', logs: [] },
   ethrex: { status: '0x1', executionGasUsed: '0x6f24', stateGasUsed: '0x2fd00', logs: [] },

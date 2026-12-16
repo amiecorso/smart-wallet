@@ -27,7 +27,7 @@ Nothing here is audited or intended for mainnet. It runs with throwaway keys and
 | Upgrade safety checks | Done | n/a | n/a |
 | Passkey-only account gains a leanSPHINCS owner, which then sends frame transactions | Done (4337 route) | Done (both routes) | Done (both routes) |
 
-"Local node" is `ethrex` built from its `hegota-devnet-0` branch (commit `0972f6a`), started in dev mode. "Public devnet" is `hegota-devnet-0`, a network of several execution clients (besu, erigon, nimbus, reth and others) behind one RPC endpoint.
+"Local node" is `ethrex` built from its `hegota-devnet-0` branch (commit `0972f6a`), started in dev mode. "Public devnet" is `hegota-devnet-0`, a network of several execution clients behind one RPC endpoint; besu, erigon, nimbus and reth answered during this work.
 
 ## On the public devnet
 
@@ -51,9 +51,24 @@ Every step below is in [`docs/frames-prototype/evidence/hegota-devnet-0/`](docs/
 | A frame transaction signed by the passkey, through the verifier contract, added the leanSPHINCS owner | `0x274c705CadC4f6d0aC66DECd3B8593ea14Cf0Dd1` | [`0x6d6d295a…e0f421be`](https://dora.hegota-devnet-0.ethpandaops.io/tx/0x6d6d295a119e59f23b49134ec77b84f087b920736c145f8761b9b662e0f421be) | 529,828 |
 | The leanSPHINCS owner removed the passkey through a frame transaction | `0x274c705CadC4f6d0aC66DECd3B8593ea14Cf0Dd1` | [`0xb65bd425…e6082a6c`](https://dora.hegota-devnet-0.ethpandaops.io/tx/0xb65bd42587b96763ebf0e0093b82050e23a7b8469a9876439648e209e6082a6c) | 494,496 |
 
+## How a passkey authorizes a quantum-safe signer
+
+A v1 account whose only owner is a passkey reached a leanSPHINCS owner by two routes. Both ran on the public devnet (`03-passkey-to-quantum-safe.json`).
+
+| Route | Steps | Gas |
+| --- | --- | --- |
+| A | One UserOperation signed by the passkey upgrades the account and adds the leanSPHINCS owner as the upgrade's initializer. | 752,567 |
+| B | A UserOperation signed by the passkey upgrades the account (294,139). A frame transaction then carries the passkey's assertion in a proof frame, checked by `WebAuthnProofVerifier`, and adds the owner (529,828). | 823,967 |
+
+In both, the leanSPHINCS owner then sent a frame transaction: a contract call in route A (589,600 gas), removing the passkey in route B (494,496 gas).
+
+- **Route A is the migration path.** It is the only first step open to a passkey-only v1 account, and it needs nothing from the chain beyond ERC-4337. A Foundry test shows one chain-agnostic signature can do it on every chain.
+- **Ruled out: a frame transaction as the first step.** v1 code has no `APPROVE`, so nothing approves payment (step A2).
+- **Ruled out: a protocol passkey verifier.** The pinned spec has none; the P-256 verifier was removed from the EIP before this devnet. Route B's verifier contract is the substitute, and its proof frame fits the public mempool's validation cap: 26,980 plus 40,000 of 100,000 gas.
+
 What the public devnet added to the local run:
 
-- **Receipts differ by client.** Each client names a frame's gas fields differently, and one reports a top-level `status` of 0 for a transaction whose frames all succeeded. `frameGasUsed` in `frames-client/src/devnet.ts` reads all of them; the shapes seen are in `05-receipt-shapes.json`. Read each frame's own status, not the top-level one.
+- **Receipts differ by client.** erigon, reth and nimbus returned the same gas for the same transactions, each under different field names, and nimbus reports a top-level `status` of 0 for a transaction whose frames all succeeded. `frameGasUsed` in `frames-client/src/devnet.ts` reads all of them; the shapes seen are in `05-receipt-shapes.json`. Read each frame's own status, not the top-level one.
 - **An invalid frame transaction can vanish.** A v1 account's frame transaction (step A2) was rejected by the local node when submitted. The public RPC accepted it and returned its hash; it was never included, and the node no longer knows it.
 - **Encoded size depends on the chain ID.** The same transactions are 4 bytes longer here than on the local node, whose chain ID is 9. Gas is unchanged, because the chain ID is not part of any frame.
 

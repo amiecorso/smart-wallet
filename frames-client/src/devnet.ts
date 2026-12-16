@@ -22,7 +22,7 @@ const REPO_ROOT = join(import.meta.dir, '..', '..')
  * One frame's entry in a receipt. Status: 0 failed, 1 succeeded, 2 skipped because its atomic batch failed.
  *
  * Clients on hegota-devnet-0 name the gas fields differently (see evidence/hegota-devnet-0/05-receipt-shapes.json):
- * - besu, erigon: `gasUsed: [execution, state]`, the shape EIP-8141 specifies
+ * - erigon: `gasUsed: [execution, state]`, the shape EIP-8141 specifies
  * - reth: `executionGasUsed`, `stateGasUsed`, and `gasUsed` as their sum
  * - nimbus: `gasUsed` for execution, and `stateGasUsed`
  * - ethrex: `executionGasUsed`, `stateGasUsed`
