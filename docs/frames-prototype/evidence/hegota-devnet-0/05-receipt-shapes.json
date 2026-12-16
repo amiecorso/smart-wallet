@@ -1,0 +1,156 @@
+{
+  "what": "Receipts for the three frame transactions of 02-wallet-lifecycle.json, as first returned and as returned on later requests to the load-balanced public RPC. Where present, the x-erpc-upstream response header names the node that answered. Every client reports the same total gas and the same per-frame figures, but under different field names, and one response carried a top-level status of 0x0 for a transaction whose three frames all succeeded.",
+  "observations": [
+    {
+      "transactionHash": "0xe32ee302cdeea55bba4d9163d32633aba7a158d39f041abf661ba8009b32fb7a",
+      "source": "02-wallet-lifecycle.json, as returned when the script ran",
+      "upstream": null,
+      "topLevelStatus": "0x0",
+      "gasUsed": "0x3ef90",
+      "lastFrameReceipt": {
+        "status": "0x1",
+        "gasUsed": "0x6f24",
+        "stateGasUsed": "0x2fd00"
+      }
+    },
+    {
+      "transactionHash": "0x33c9b44857960c8886a8775a5f62ecdcc257afa6939e209e8d32af0dd39e86a3",
+      "source": "02-wallet-lifecycle.json, as returned when the script ran",
+      "upstream": null,
+      "topLevelStatus": "0x1",
+      "gasUsed": "0x5d71b",
+      "lastFrameReceipt": {
+        "status": "0x1",
+        "gasUsed": [
+          "0xd92f",
+          "0x47b80"
+        ]
+      }
+    },
+    {
+      "transactionHash": "0x841e1f08ab2a9d36f0471b1bdbb1f7d2cbda2935b422a084a0fa9a0b130d1a84",
+      "source": "02-wallet-lifecycle.json, as returned when the script ran",
+      "upstream": null,
+      "topLevelStatus": "0x1",
+      "gasUsed": "0x2603f",
+      "lastFrameReceipt": {
+        "status": "0x1",
+        "gasUsed": [
+          "0xe5cf",
+          "0x17e80"
+        ]
+      }
+    },
+    {
+      "transactionHash": "0xe32ee302cdeea55bba4d9163d32633aba7a158d39f041abf661ba8009b32fb7a",
+      "source": "requested again later",
+      "upstream": "https://rpc-teku-nimbusel-1.srv.hegota-devnet-0.ethpandaops.io",
+      "topLevelStatus": "0x0",
+      "gasUsed": "0x3ef90",
+      "lastFrameReceipt": {
+        "status": "0x1",
+        "gasUsed": "0x6f24",
+        "stateGasUsed": "0x2fd00"
+      }
+    },
+    {
+      "transactionHash": "0x33c9b44857960c8886a8775a5f62ecdcc257afa6939e209e8d32af0dd39e86a3",
+      "source": "requested again later",
+      "upstream": "https://rpc-teku-nimbusel-1.srv.hegota-devnet-0.ethpandaops.io",
+      "topLevelStatus": "0x0",
+      "gasUsed": "0x5d71b",
+      "lastFrameReceipt": {
+        "status": "0x1",
+        "gasUsed": "0xd92f",
+        "stateGasUsed": "0x47b80"
+      }
+    },
+    {
+      "transactionHash": "0x841e1f08ab2a9d36f0471b1bdbb1f7d2cbda2935b422a084a0fa9a0b130d1a84",
+      "source": "requested again later",
+      "upstream": "https://rpc-teku-nimbusel-1.srv.hegota-devnet-0.ethpandaops.io",
+      "topLevelStatus": "0x0",
+      "gasUsed": "0x2603f",
+      "lastFrameReceipt": {
+        "status": "0x1",
+        "gasUsed": "0xe5cf",
+        "stateGasUsed": "0x17e80"
+      }
+    },
+    {
+      "transactionHash": "0xe32ee302cdeea55bba4d9163d32633aba7a158d39f041abf661ba8009b32fb7a",
+      "source": "requested again later",
+      "upstream": "(cached)",
+      "topLevelStatus": "0x0",
+      "gasUsed": "0x3ef90",
+      "lastFrameReceipt": {
+        "status": "0x1",
+        "gasUsed": "0x6f24",
+        "stateGasUsed": "0x2fd00"
+      }
+    },
+    {
+      "transactionHash": "0x33c9b44857960c8886a8775a5f62ecdcc257afa6939e209e8d32af0dd39e86a3",
+      "source": "requested again later",
+      "upstream": "(cached)",
+      "topLevelStatus": "0x0",
+      "gasUsed": "0x5d71b",
+      "lastFrameReceipt": {
+        "status": "0x1",
+        "gasUsed": "0xd92f",
+        "stateGasUsed": "0x47b80"
+      }
+    },
+    {
+      "transactionHash": "0x841e1f08ab2a9d36f0471b1bdbb1f7d2cbda2935b422a084a0fa9a0b130d1a84",
+      "source": "requested again later",
+      "upstream": "(cached)",
+      "topLevelStatus": "0x0",
+      "gasUsed": "0x2603f",
+      "lastFrameReceipt": {
+        "status": "0x1",
+        "gasUsed": "0xe5cf",
+        "stateGasUsed": "0x17e80"
+      }
+    },
+    {
+      "transactionHash": "0xe32ee302cdeea55bba4d9163d32633aba7a158d39f041abf661ba8009b32fb7a",
+      "source": "requested again later",
+      "upstream": "https://rpc-prysm-reth-1.srv.hegota-devnet-0.ethpandaops.io",
+      "topLevelStatus": "0x1",
+      "gasUsed": "0x3ef90",
+      "lastFrameReceipt": {
+        "status": "0x1",
+        "gasUsed": "0x36c24",
+        "executionGasUsed": "0x6f24",
+        "stateGasUsed": "0x2fd00"
+      }
+    },
+    {
+      "transactionHash": "0x33c9b44857960c8886a8775a5f62ecdcc257afa6939e209e8d32af0dd39e86a3",
+      "source": "requested again later",
+      "upstream": "https://rpc-prysm-reth-1.srv.hegota-devnet-0.ethpandaops.io",
+      "topLevelStatus": "0x1",
+      "gasUsed": "0x5d71b",
+      "lastFrameReceipt": {
+        "status": "0x1",
+        "gasUsed": "0x554af",
+        "executionGasUsed": "0xd92f",
+        "stateGasUsed": "0x47b80"
+      }
+    },
+    {
+      "transactionHash": "0x841e1f08ab2a9d36f0471b1bdbb1f7d2cbda2935b422a084a0fa9a0b130d1a84",
+      "source": "requested again later",
+      "upstream": "https://rpc-prysm-reth-1.srv.hegota-devnet-0.ethpandaops.io",
+      "topLevelStatus": "0x1",
+      "gasUsed": "0x2603f",
+      "lastFrameReceipt": {
+        "status": "0x1",
+        "gasUsed": "0x2644f",
+        "executionGasUsed": "0xe5cf",
+        "stateGasUsed": "0x17e80"
+      }
+    }
+  ]
+}

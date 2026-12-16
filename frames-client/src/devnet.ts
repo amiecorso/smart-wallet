@@ -18,14 +18,38 @@ import { computeTxHash, encodeFrameTx, type FrameTx } from './frameTx'
 
 const REPO_ROOT = join(import.meta.dir, '..', '..')
 
+/**
+ * One frame's entry in a receipt. Status: 0 failed, 1 succeeded, 2 skipped because its atomic batch failed.
+ *
+ * Clients on hegota-devnet-0 name the gas fields differently (see evidence/hegota-devnet-0/05-receipt-shapes.json):
+ * - besu, erigon: `gasUsed: [execution, state]`, the shape EIP-8141 specifies
+ * - reth: `executionGasUsed`, `stateGasUsed`, and `gasUsed` as their sum
+ * - nimbus: `gasUsed` for execution, and `stateGasUsed`
+ * - ethrex: `executionGasUsed`, `stateGasUsed`
+ */
+export type FrameReceiptEntry = {
+  status: Hex
+  gasUsed?: Hex | [Hex, Hex]
+  executionGasUsed?: Hex
+  stateGasUsed?: Hex
+  logs: unknown[]
+}
+
 export type FrameReceipt = {
-  /** 1 when every frame outside a failed batch succeeded. Derived by the client, not part of the receipt payload. */
+  /** Derived by the client, not part of the receipt payload. Do not rely on it: nimbus reports 0 when every frame succeeded. */
   status: Hex
   payer: Address
   gasUsed: Hex
   blockNumber: Hex
-  /** One entry per frame. Status: 0 failed, 1 succeeded, 2 skipped because its atomic batch failed. */
-  frameReceipts: { status: Hex; executionGasUsed: Hex; stateGasUsed: Hex; logs: unknown[] }[]
+  frameReceipts: FrameReceiptEntry[]
+}
+
+/** The gas one frame used, whichever client produced the receipt. */
+export function frameGasUsed(entry: FrameReceiptEntry): { execution: bigint; state: bigint } {
+  if (Array.isArray(entry.gasUsed)) return { execution: BigInt(entry.gasUsed[0]), state: BigInt(entry.gasUsed[1]) }
+  const execution = entry.executionGasUsed ?? entry.gasUsed
+  if (execution === undefined || entry.stateGasUsed === undefined) throw new Error(`unrecognized frame receipt: ${JSON.stringify(entry)}`)
+  return { execution: BigInt(execution), state: BigInt(entry.stateGasUsed) }
 }
 
 export type Devnet = Awaited<ReturnType<typeof connect>>

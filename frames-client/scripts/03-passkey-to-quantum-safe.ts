@@ -89,7 +89,8 @@ const accountA = await createV1Account(devnet, stack, [passkeyA.ownerBytes], 1n,
 const routeA: object[] = [{ step: 'A1. created a v1 account whose only owner is a passkey', transactionHash: accountA.hash, after: await accountState(devnet, accountA.address) }]
 console.log(`route A account ${accountA.address}`)
 
-// A v1 account cannot send a frame transaction: its code has no APPROVE. The node refuses the transaction.
+// A v1 account cannot send a frame transaction: its code has no APPROVE. A node either rejects the
+// transaction when it is submitted or accepts it and never includes it.
 {
   const proofGas = await passkeyProofFrameGas(passkeyA)
   const unsigned = await walletFrameTx(devnet, accountA.address, 0n, passkeyProofFrame(stack.passkeyProofVerifier, passkeyA, (proofGas * 12n) / 10n), [

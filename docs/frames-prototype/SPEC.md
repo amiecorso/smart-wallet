@@ -80,7 +80,7 @@ Consequences:
 - The same encoder passes the five hash vectors published with EIP-8141 (`frames-client/test/vectors.test.ts`).
 - The leanSPHINCS signer reproduces the known-answer public key and signature of the reference implementation the devnet's clients test against (leanVM `bindings-v0.23.0-beta.3`).
 
-The prototype's own transactions have so far run on a local node only: see [`../../PROTOTYPE.md`](../../PROTOTYPE.md).
+The prototype's own transactions have run on this devnet and on a local node: see [`../../PROTOTYPE.md`](../../PROTOTYPE.md) and [`evidence/hegota-devnet-0/`](evidence/hegota-devnet-0/).
 
 ## Tooling notes
 

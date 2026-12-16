@@ -1,0 +1,27 @@
+{
+  "network": "hegota-devnet-0",
+  "rpc": "https://rpc.hegota-devnet-0.ethpandaops.io",
+  "address": "0x7a4d6DEC2D02206daE0e5695aD5BA2c0bC8897D8",
+  "eth_chainId": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": "0x2a0f1895"
+  },
+  "eth_blockNumber": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": "0x3287"
+  },
+  "eth_getBalance": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": "0x1feb3dd067660000"
+  },
+  "web3_clientVersion": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": "besu/v26.12-develop-4c75a0d/linux-x86_64/openjdk-java-25"
+  },
+  "checkedAt": "2026-12-16T06:33:19Z",
+  "balanceEth": 2.3
+}
