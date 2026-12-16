@@ -5,7 +5,8 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-(cd .. && forge build >/dev/null)
+# The optimized build, with the settings v1 ships with. It takes a few minutes the first time.
+(cd .. && FOUNDRY_PROFILE=deploy forge build --out out-optimized --cache-path cache-optimized >/dev/null)
 bun install --frozen-lockfile >/dev/null
 bun test
 for script in 01-first-frame-tx 02-wallet-lifecycle 03-passkey-to-quantum-safe; do

@@ -1,6 +1,8 @@
 # Compiler files
 cache/
 out/
+cache-optimized/
+out-optimized/
 
 # Ignores development broadcast logs
 !/broadcast

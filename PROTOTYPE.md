@@ -54,7 +54,7 @@ LEAN_SPHINCS_EVM_DIR=/path/to/lean-sphincs/evm \
 
 A full run, including deploying every contract, cost the funder about 0.31 ETH on the local node at a 1 gwei priority fee. The first leanSPHINCS key generation takes about two minutes in pure Python; the result is cached under `frames-client/.cache/`.
 
-To run a local node instead, build `ethrex` from its `hegota-devnet-0` branch and start it with `ethrex --dev --network fixtures/genesis/l1-hegota.json`, with the genesis `gasLimit` raised to 200,000,000 to match the public devnet. The two wallet implementations cost 35 and 40 million gas to deploy, more than that genesis file's 25 million block limit.
+To run a local node instead, build `ethrex` from its `hegota-devnet-0` branch and start it with `ethrex --dev --network fixtures/genesis/l1-hegota.json`, with the genesis `gasLimit` raised to 200,000,000 to match the public devnet. Deploying a wallet implementation costs tens of millions of gas under EIP-8037's state pricing, more than that genesis file's 25 million block limit.
 
 ## What is real and what is not
 

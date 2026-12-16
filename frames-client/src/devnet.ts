@@ -52,9 +52,12 @@ export async function connect() {
   return { rpcUrl, chain, chainId: BigInt(chainId), publicClient, walletClient, funder, clientVersion }
 }
 
-/** A compiled contract from Foundry's `out/` directory. `file` is the source file name, e.g. `FrameOps.yul`. */
+/** Where the optimized build is written: `FOUNDRY_PROFILE=deploy forge build --out out-optimized`, the settings v1 ships with. */
+const ARTIFACTS_DIRECTORY = 'out-optimized'
+
+/** A compiled contract from the optimized build. `file` is the source file name, e.g. `FrameOps.yul`. */
 export function artifact(file: string, contract = file.replace(/\.(sol|yul)$/, '')): { abi: Abi; bytecode: Hex } {
-  const json = JSON.parse(readFileSync(join(REPO_ROOT, 'out', file, `${contract}.json`), 'utf8'))
+  const json = JSON.parse(readFileSync(join(REPO_ROOT, ARTIFACTS_DIRECTORY, file, `${contract}.json`), 'utf8'))
   return { abi: json.abi ?? [], bytecode: json.bytecode.object as Hex }
 }
 
