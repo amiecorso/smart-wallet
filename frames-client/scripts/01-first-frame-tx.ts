@@ -4,7 +4,7 @@
 
 import { parseEther, type Hex } from 'viem'
 import { generatePrivateKey, privateKeyToAccount } from 'viem/accounts'
-import { baseFee, connect, deploy, sendFrameTx } from '../src/devnet'
+import { baseFee, connect, deploy, PRIORITY_FEE_PER_GAS, sendFrameTx } from '../src/devnet'
 import { describeFrameTx, saveEvidence } from '../src/evidence'
 import { computeSigHash, maxFeeFor, maxGas, Mode, Scope, type FrameTx } from '../src/frameTx'
 import { secp256k1ProofFrame, signSecp256k1Proof } from '../src/proofs'
@@ -16,7 +16,7 @@ const ownerKey = generatePrivateKey()
 const owner = privateKeyToAccount(ownerKey)
 
 const frameOps = await deploy(devnet, 'FrameOps.yul')
-const account = await deploy(devnet, 'MinimalFrameAccount.sol', [frameOps.address, owner.address], parseEther('1'))
+const account = await deploy(devnet, 'MinimalFrameAccount.sol', [frameOps.address, owner.address], parseEther('0.05'))
 const recipient = privateKeyToAccount(generatePrivateKey()).address
 console.log(`FrameOps ${frameOps.address}, account ${account.address}`)
 
@@ -32,7 +32,7 @@ const unsigned: FrameTx = {
     // SENDER: the account sends 0.01 ETH to a new address. Creating that account costs state gas.
     { mode: Mode.SENDER, flags: 0, target: recipient, limits: { execution: 30_000n, state: 200_000n }, value: parseEther('0.01'), data: '0x' },
   ],
-  fees: { maxFee: 0n, maxPriorityFeePerGas: 1_000_000_000n },
+  fees: { maxFee: 0n, maxPriorityFeePerGas: PRIORITY_FEE_PER_GAS },
   blobVersionedHashes: [],
 }
 

@@ -1,0 +1,28 @@
+Tests for the upgrade safety checks, from 02-forge-test.txt.
+
+A correct upgrade keeps every owner and writes one storage slot:
+  [PASS] test_upgradeToAndCall_success_compatibleImplementation() (gas: 99283)
+  [PASS] test_upgradeToAndCall_success_initializerLeavesOwners(uint256) (runs: 256, μ: 103823, ~: 103823)
+  [PASS] test_upgradeFromV1_success_erc1271SignatureStaysValid(uint256,bytes32) (runs: 256, μ: 340293, ~: 340225)
+  [PASS] test_upgradeFromV1_success_preservesOwners(uint256,address[]) (runs: 256, μ: 975128, ~: 1049715)
+  [PASS] test_upgradeFromV1_success_userOperationStillExecutes(uint256,bytes32) (runs: 256, μ: 911633, ~: 911564)
+  [PASS] test_upgradeFromV1_success_writesOnlyImplementationSlot(uint256) (runs: 256, μ: 310245, ~: 310197)
+
+A bad upgrade reverts:
+  [PASS] test_constructor_revert_frameOpsNotDeployed(address) (runs: 256, μ: 126023, ~: 126043)
+  [PASS] test_constructor_revert_passkeyProofVerifierNotDeployed(address) (runs: 256, μ: 128647, ~: 128647)
+  [PASS] test_constructor_revertsIfImplementationIsNotDeployed(address) (runs: 256, μ: 40036, ~: 40046)
+  [PASS] test_upgradeToAndCall_revert_implementationDeclaresNoOwnerStorage() (gas: 25465)
+  [PASS] test_upgradeToAndCall_revert_implementationDeclaresOtherOwnerStorage(bytes32) (runs: 256, μ: 240216, ~: 240216)
+  [PASS] test_upgradeToAndCall_revert_implementationHasNoCode(address) (runs: 256, μ: 19768, ~: 19768)
+  [PASS] test_upgradeToAndCall_revert_initializerAddsOwner(address) (runs: 256, μ: 140629, ~: 140629)
+  [PASS] test_upgradeToAndCall_revert_initializerRemovesOwner() (gas: 103760)
+  [PASS] test_upgradeToAndCall_revert_unauthorized(address) (runs: 256, μ: 22947, ~: 22947)
+  [PASS] test_upgradeFromV1_revert_implementationHasNoCode(uint256,address) (runs: 256, μ: 303830, ~: 303768)
+
+What each rejects (test/frames/unit/CoinbaseSmartWalletFrames/upgradeToAndCall.t.sol, test/frames/integration/upgradeFromV1.t.sol):
+  implementationHasNoCode                     a target address with no code (from v1, and from the frames implementation)
+  implementationDeclaresNoOwnerStorage        a target that does not declare the owner storage it reads, e.g. the v1 implementation (no downgrade)
+  implementationDeclaresOtherOwnerStorage     a target that reads owners from a different storage location
+  initializerRemovesOwner / AddsOwner         an upgrade whose initialization call changes the owner set
+  unauthorized                                a caller that is neither an owner nor the account

@@ -64,18 +64,26 @@ async function mined(devnet: Devnet, hash: Hex): Promise<TransactionReceipt> {
   return receipt
 }
 
+/** Priority fee for every transaction the prototype sends. */
+export const PRIORITY_FEE_PER_GAS = 1_000_000_000n
+
+/** EIP-1559 fees for an ordinary transaction: twice the base fee plus the fixed tip. */
+async function ordinaryFees(devnet: Devnet) {
+  return { maxFeePerGas: (await baseFee(devnet)) * 2n + PRIORITY_FEE_PER_GAS, maxPriorityFeePerGas: PRIORITY_FEE_PER_GAS }
+}
+
 /** Deploys a contract with an ordinary transaction from the funder. */
 export async function deploy(devnet: Devnet, file: string, args: unknown[] = [], value = 0n) {
   const { abi, bytecode } = artifact(file)
   const data = abi.length ? encodeDeployData({ abi, bytecode, args }) : bytecode
-  const hash = await devnet.walletClient.sendTransaction({ data, value })
+  const hash = await devnet.walletClient.sendTransaction({ data, value, ...(await ordinaryFees(devnet)) })
   const receipt = await mined(devnet, hash)
-  return { address: receipt.contractAddress as Address, hash, abi }
+  return { address: receipt.contractAddress as Address, hash, abi, gasUsed: receipt.gasUsed }
 }
 
 /** Sends an ordinary transaction from the funder. */
 export async function send(devnet: Devnet, to: Address, data: Hex = '0x', value = 0n, gas?: bigint) {
-  const hash = await devnet.walletClient.sendTransaction({ to, data, value, gas })
+  const hash = await devnet.walletClient.sendTransaction({ to, data, value, gas, ...(await ordinaryFees(devnet)) })
   return mined(devnet, hash)
 }
 
