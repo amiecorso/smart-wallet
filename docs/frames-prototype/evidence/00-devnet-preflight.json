@@ -1,0 +1,121 @@
+{
+  "rpc": "https://rpc.hegota-devnet-0.ethpandaops.io",
+  "chainId": 705632405,
+  "clientVersion": "Nimbus/v0.4.5-2bf755e8/linux-amd64/Nim-2.2.14",
+  "block": {
+    "number": 11707,
+    "hash": "0xb7f938b606bc5256686c01a077a50e72ecd85b7fa083eeabd7a205b9f9974c3b",
+    "timestamp": 1797388056,
+    "baseFeePerGas": 7,
+    "gasLimit": 200000000
+  },
+  "code": {
+    "EntryPoint v0.6": {
+      "address": "0x5FF137D4b0FDCD49DcA30c7CF57E578a026d2789",
+      "codeBytes": 0
+    },
+    "EntryPoint v0.7": {
+      "address": "0x0000000071727De22E5E9d8BAf0edAc6f37da032",
+      "codeBytes": 0
+    },
+    "EntryPoint v0.8": {
+      "address": "0x4337084D9E255Ff0702461CF8895CE9E3b5Ff108",
+      "codeBytes": 0
+    },
+    "EntryPoint v0.9": {
+      "address": "0x433709009B8330FDa32311DF1C2AFA402eD8D009",
+      "codeBytes": 0
+    },
+    "Deterministic deployment proxy (CREATE2)": {
+      "address": "0x4e59b44847b379578588920cA78FbF26c0B4956C",
+      "codeBytes": 69
+    },
+    "Safe singleton factory": {
+      "address": "0x914d7Fec6aaC8cd542e72Bca78B30650d45643d7",
+      "codeBytes": 0
+    },
+    "Multicall3": {
+      "address": "0xcA11bde05977b3631167028862bE2a173976CA11",
+      "codeBytes": 0
+    },
+    "EIP-8141 expiry verifier": {
+      "address": "0x81413f0cF12e9b6a49B1D0439E081c577D57FfFf",
+      "codeBytes": 26
+    },
+    "Coinbase Smart Wallet factory v1.0": {
+      "address": "0x0BA5ED0c6AA8c49038F819E587E2633c4A9F428a",
+      "codeBytes": 0
+    },
+    "Coinbase Smart Wallet factory v1.1": {
+      "address": "0xBA5ED110eFDBa3D005bfC882d75358ACBbB85842",
+      "codeBytes": 0
+    }
+  },
+  "p256verify_0x100": {
+    "validVector": "0x0000000000000000000000000000000000000000000000000000000000000001",
+    "tamperedVector": "0x"
+  },
+  "sampleFrameTransaction": {
+    "hash": "0x5b547b9423352c475949bcf7451edfab380de4c2daeaee74eefe77ff5095844e",
+    "note": "A third-party transaction observed on the devnet, kept as a shape reference.",
+    "frames": [
+      {
+        "mode": "0x3",
+        "flags": "0x0",
+        "target": "0x00000000000000000000000000000000000081a3",
+        "gasLimit": "0x5334",
+        "stateGasLimit": "0x0",
+        "value": "0x0",
+        "data": "0x495285a25e589b1828647d7e8656dd42fb0cb303f95ed595c54799836976312e000000000000000000000000000000000000000000000000000000000000000021b36c5e\u2026",
+        "dataBytes": 5746
+      },
+      {
+        "mode": "0x1",
+        "flags": "0x3",
+        "target": null,
+        "gasLimit": "0x61a8",
+        "stateGasLimit": "0x0",
+        "value": "0x0",
+        "data": "0x",
+        "dataBytes": 0
+      },
+      {
+        "mode": "0x2",
+        "flags": "0x0",
+        "target": "0x721592172d10512fa559dfc0ebaf4c0f6c6087c8",
+        "gasLimit": "0x7530",
+        "stateGasLimit": "0x0",
+        "value": "0x0",
+        "data": "0x",
+        "dataBytes": 0
+      }
+    ],
+    "receipt": {
+      "status": "0x0",
+      "payer": "0xb519dfa95e89048d03c30dd16b81651f064164d6",
+      "frameReceipts": [
+        {
+          "status": "0x1",
+          "gasUsed": "0x5334",
+          "stateGasUsed": "0x0",
+          "logs": []
+        },
+        {
+          "status": "0x1",
+          "gasUsed": "0x8f5",
+          "stateGasUsed": "0x0",
+          "logs": []
+        },
+        {
+          "status": "0x1",
+          "gasUsed": "0xbb8",
+          "stateGasUsed": "0x0",
+          "logs": []
+        }
+      ],
+      "gasUsed": "0x5dea0",
+      "effectiveGasPrice": "0x77359407",
+      "blockNumber": "0x2d63"
+    }
+  }
+}

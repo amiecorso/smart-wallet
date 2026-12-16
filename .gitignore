@@ -9,8 +9,9 @@ out/
 
 /broadcast/DeployERC4337Factory.s.sol
 
-# Docs
-docs/
+# Docs (forge doc output); the frames prototype notes are tracked
+docs/*
+!docs/frames-prototype/
 
 # Dotenv file
 .env
