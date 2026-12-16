@@ -74,6 +74,14 @@ Consequences:
 - The v1 factory and implementation were deployed through the Safe singleton factory on other chains. That factory is absent here, so their addresses on this devnet will differ from mainnet.
 - A passkey can be verified cheaply on this devnet, in a contract, through the `0x100` precompile.
 
+## Checks against the public devnet
+
+- The prototype's encoder re-encodes a frame transaction that `hegota-devnet-0` mined and derives the transaction hash the network reported, and its gas arithmetic reproduces the gas the network charged (`frames-client/test/publicDevnet.test.ts`).
+- The same encoder passes the five hash vectors published with EIP-8141 (`frames-client/test/vectors.test.ts`).
+- The leanSPHINCS signer reproduces the known-answer public key and signature of the reference implementation the devnet's clients test against (leanVM `bindings-v0.23.0-beta.3`).
+
+The prototype's own transactions have so far run on a local node only: see [`../../PROTOTYPE.md`](../../PROTOTYPE.md).
+
 ## Tooling notes
 
 - No released Solidity compiler emits the six new opcodes. The prototype emits them from Yul with `verbatim`.

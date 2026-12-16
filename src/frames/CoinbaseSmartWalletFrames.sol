@@ -105,11 +105,11 @@ contract CoinbaseSmartWalletFrames is CoinbaseSmartWallet {
 
     /// @notice Upgrades this account to `newImplementation`, then calls it with `data` if `data` is not empty.
     ///
-    /// @dev Reverts with `UnauthorizedCallContext` when not called through a proxy.
     /// @dev Reverts with `Unauthorized` when the caller is neither an owner nor this account.
     /// @dev Reverts with `InvalidImplementation` when `newImplementation` has no code.
     /// @dev Reverts with `IncompatibleOwnerStorage` when `newImplementation` does not return this implementation's
     ///      `ownerStorageLocation()`.
+    /// @dev Reverts with `UnauthorizedCallContext` when not called through a proxy.
     /// @dev Reverts with `UpgradeFailed` when `newImplementation` does not return the ERC-1967 slot from
     ///      `proxiableUUID()`.
     /// @dev Reverts with the bubbled reason when the call with `data` reverts.
