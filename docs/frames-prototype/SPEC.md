@@ -18,11 +18,11 @@ Checked on 15 Dec 2026 (16 Dec UTC). This file records what the prototype is bui
 
 | EIP | Pinned at (`ethereum/EIPs`) | Copy |
 | --- | --- | --- |
-| EIP-8141 Frame Transaction | `2a8d5a46622e01fe04eb602965c33fdd1cc6d57f` (11 Dec 2026) | [`spec/eip-8141@2a8d5a4.md`](spec/eip-8141@2a8d5a4.md) |
-| EIP-7851 Code-Controlled EOA Delegation | `3e077bf4a72708a04cf0afeb98eabf66eeabe190` (10 Dec 2026) | [`spec/eip-7851@3e077bf.md`](spec/eip-7851@3e077bf.md) |
-| EIP-8151 Account Code Restricted `ecRecover` | `78597b809ff30dec636687e60885710b3d227972` (9 Dec 2026) | [`spec/eip-8151@78597b8.md`](spec/eip-8151@78597b8.md) |
+| EIP-8141 Frame Transaction | `2a8d5a46622e01fe04eb602965c33fdd1cc6d57f` (11 Dec 2026) | [`spec/eip-8141-at-2a8d5a4.md`](spec/eip-8141-at-2a8d5a4.md) |
+| EIP-7851 Code-Controlled EOA Delegation | `3e077bf4a72708a04cf0afeb98eabf66eeabe190` (10 Dec 2026) | [`spec/eip-7851-at-3e077bf.md`](spec/eip-7851-at-3e077bf.md) |
+| EIP-8151 Account Code Restricted `ecRecover` | `78597b809ff30dec636687e60885710b3d227972` (9 Dec 2026) | [`spec/eip-8151-at-78597b8.md`](spec/eip-8151-at-78597b8.md) |
 
-The EIP-8141 hash test vectors at the same commit are in [`spec/transaction-hash-vectors@2a8d5a4.json`](spec/transaction-hash-vectors@2a8d5a4.json).
+The EIP-8141 hash test vectors at the same commit are in [`spec/transaction-hash-vectors-at-2a8d5a4.json`](spec/transaction-hash-vectors-at-2a8d5a4.json).
 
 ### Why EIP-8141 is pinned one commit later than the devnet notes say
 
