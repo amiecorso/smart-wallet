@@ -10,7 +10,7 @@
 //     bun run scripts/03-passkey-to-quantum-safe.ts
 
 import { concat, encodeFunctionData, keccak256, parseEther, size, toHex, type Address, type Hex } from 'viem'
-import { connect, sendFrameTx } from '../src/devnet'
+import { connect, deploy, sendFrameTx } from '../src/devnet'
 import { frameTxRecord, saveEvidence } from '../src/evidence'
 import type { Frame, FrameTx } from '../src/frameTx'
 import {
@@ -46,10 +46,12 @@ const ACCOUNT_FUNDING = parseEther('0.05')
 const devnet = await connect()
 console.log(`${devnet.chain.name} (chain ${devnet.chainId}), ${devnet.clientVersion}`)
 const stack = await deployStack(devnet)
+// A fresh target for each run, so its storage starts empty and the gas figures are the same every time.
+const target = (await deploy(devnet, 'MockTarget.sol')).address
 const leanSphincsKey = leanSphincsPublicKey(seed)
 
 const setData = (text: string) => encodeFunctionData({ abi: targetAbi, functionName: 'setData', args: [toHex(text)] })
-const targetDataHash = () => read<Hex>(devnet, stack.target, targetAbi, 'datahash')
+const targetDataHash = () => read<Hex>(devnet, target, targetAbi, 'datahash')
 
 async function userOpAs(passkey: Passkey, account: Address, callData: Hex) {
   const { userOp, hash } = await buildUserOp(devnet, stack, account, callData)
@@ -91,7 +93,7 @@ console.log(`route A account ${accountA.address}`)
 {
   const proofGas = await passkeyProofFrameGas(passkeyA)
   const unsigned = await walletFrameTx(devnet, accountA.address, 0n, passkeyProofFrame(stack.passkeyProofVerifier, passkeyA, (proofGas * 12n) / 10n), [
-    { to: stack.target, data: setData('never runs'), executionGas: 80_000n, stateGas: 300_000n },
+    { to: target, data: setData('never runs'), executionGas: 80_000n, stateGas: 300_000n },
   ])
   const rejection = await sendFrameTx(devnet, signPasskeyProof(unsigned, 0, passkeyA)).then(
     () => { throw new Error('a v1 account sent a frame transaction') },
@@ -107,7 +109,7 @@ console.log(`route A account ${accountA.address}`)
 }
 
 {
-  const result = await leanSphincsFrameTx(accountA.address, 1n, [{ to: stack.target, data: setData('signed with leanSPHINCS'), executionGas: 80_000n, stateGas: 300_000n }])
+  const result = await leanSphincsFrameTx(accountA.address, 1n, [{ to: target, data: setData('signed with leanSPHINCS'), executionGas: 80_000n, stateGas: 300_000n }])
   routeA.push({ step: 'A4. the leanSPHINCS owner sent a frame transaction', ...result, after: { targetDataHash: await targetDataHash(), expected: keccak256(toHex('signed with leanSPHINCS')) } })
 }
 
@@ -140,7 +142,7 @@ console.log(`route B account ${accountB.address}`)
 
 saveEvidence(devnet, '03-passkey-to-quantum-safe', {
   what: 'Passkey-only v1 accounts gain a leanSPHINCS owner, which then sends frame transactions.',
-  contracts: stack,
+  contracts: { ...stack, target },
   leanSphincsPublicKey: leanSphincsKey,
   leanSphincsClaimKey: keccak256(leanSphincsKey),
   routeA: { account: accountA.address, passkeyOwner: passkeyA.ownerBytes, steps: routeA },

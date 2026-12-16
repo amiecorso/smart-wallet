@@ -5,7 +5,7 @@
 
 import { encodeAbiParameters, encodeFunctionData, keccak256, parseEther, toHex, type Hex } from 'viem'
 import { generatePrivateKey, privateKeyToAccount } from 'viem/accounts'
-import { connect, sendFrameTx } from '../src/devnet'
+import { connect, deploy, sendFrameTx } from '../src/devnet'
 import { frameTxRecord, saveEvidence } from '../src/evidence'
 import { secp256k1ProofFrame, signSecp256k1Proof } from '../src/proofs'
 import {
@@ -27,6 +27,8 @@ const ACCOUNT_FUNDING = parseEther('0.05')
 const devnet = await connect()
 console.log(`${devnet.chain.name} (chain ${devnet.chainId}), ${devnet.clientVersion}`)
 const stack = await deployStack(devnet)
+// A fresh target for each run, so its storage starts empty and the gas figures are the same every time.
+const target = (await deploy(devnet, 'MockTarget.sol')).address
 
 const keyA = generatePrivateKey()
 const keyB = generatePrivateKey()
@@ -36,7 +38,7 @@ const ownerABytes = encodeAbiParameters([{ type: 'address' }], [ownerA])
 
 const steps: object[] = []
 const setData = (text: string) => encodeFunctionData({ abi: targetAbi, functionName: 'setData', args: [toHex(text)] })
-const targetDataHash = () => read<Hex>(devnet, stack.target, targetAbi, 'datahash')
+const targetDataHash = () => read<Hex>(devnet, target, targetAbi, 'datahash')
 
 /** Sends a frame transaction from the account, signed by the address owner at `ownerIndex`. */
 async function frameTxAs(ownerIndex: bigint, key: Hex, calls: Parameters<typeof walletFrameTx>[4]) {
@@ -62,7 +64,7 @@ console.log(`account ${account.address}`)
 
 // 3. A call through a frame transaction, signed by owner A.
 {
-  const result = await frameTxAs(0n, keyA, [{ to: stack.target, data: setData('hello from a frame'), executionGas: 80_000n, stateGas: 300_000n }])
+  const result = await frameTxAs(0n, keyA, [{ to: target, data: setData('hello from a frame'), executionGas: 80_000n, stateGas: 300_000n }])
   steps.push({ step: '3. called a contract through a frame transaction', ...result, after: { targetDataHash: await targetDataHash(), expected: keccak256(toHex('hello from a frame')) } })
 }
 
@@ -80,7 +82,7 @@ console.log(`account ${account.address}`)
 
 // 6. ERC-4337 still works after the upgrade, with the owner the frame transactions installed.
 {
-  const call = walletCall('execute', [stack.target, 0n, setData('hello from a UserOperation')])
+  const call = walletCall('execute', [target, 0n, setData('hello from a UserOperation')])
   const { userOp, hash } = await buildUserOp(devnet, stack, account.address, call)
   userOp.signature = await addressOwnerSignature(1n, keyB, hash)
   const result = await handleUserOp(devnet, stack, userOp)
@@ -89,7 +91,7 @@ console.log(`account ${account.address}`)
 
 saveEvidence(devnet, '02-wallet-lifecycle', {
   what: 'One account address: created as a v1 wallet, upgraded, then driven by frame transactions and by ERC-4337.',
-  contracts: stack,
+  contracts: { ...stack, target },
   account: account.address,
   ownerA,
   ownerB,

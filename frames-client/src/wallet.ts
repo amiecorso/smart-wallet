@@ -71,7 +71,6 @@ async function deployContracts(devnet: Devnet) {
     frameOps.address,
     passkeyProofVerifier.address,
   ])
-  const target = await deploy(devnet, 'MockTarget.sol')
   const gasMeter = await deploy(devnet, 'GasMeter.sol')
 
   return {
@@ -82,7 +81,6 @@ async function deployContracts(devnet: Devnet) {
     frameOps: frameOps.address,
     passkeyProofVerifier: passkeyProofVerifier.address,
     framesImplementation: framesImplementation.address,
-    target: target.address,
     gasMeter: gasMeter.address,
     deploymentGas: {
       v1Implementation: v1Implementation.gasUsed,
