@@ -94,6 +94,38 @@ contract UpgradeFromV1Test is CoinbaseSmartWalletFramesTest {
         assertEq(target.datahash(), keccak256(abi.encode(payload)));
     }
 
+    /// @notice One passkey signature that names no chain upgrades the account and adds a leanSPHINCS owner.
+    /// @dev v1's replayable path allows `upgradeToAndCall`, so the same signed UserOperation can be submitted on
+    ///      every chain where the account and the implementation have the same addresses.
+    function test_upgradeFromV1_success_replayableUserOpAddsLeanSphincsOwner(
+        bytes32 keyHead,
+        bytes4 keyTail,
+        uint64 otherChainId
+    ) public {
+        vm.assume(otherChainId != block.chainid && otherChainId != 0);
+        bytes memory leanSphincsKey = abi.encodePacked(keyHead, keyTail);
+        CoinbaseSmartWallet account = _createV1Account(_passkeyOnlyOwners());
+        bytes[] memory selfCalls = new bytes[](1);
+        selfCalls[0] = abi.encodeCall(
+            UUPSUpgradeable.upgradeToAndCall,
+            (
+                address(framesImplementation),
+                abi.encodeCall(CoinbaseSmartWalletFrames.addOwnerLeanSphincs, (leanSphincsKey))
+            )
+        );
+        UserOperation memory userOp =
+            _userOp(address(account), abi.encodeCall(CoinbaseSmartWallet.executeWithoutChainIdValidation, (selfCalls)));
+        userOp.nonce = ENTRY_POINT.getNonce(address(account), uint192(account.REPLAYABLE_NONCE_KEY()));
+        userOp.signature = _passkeyOwnerSignature({ownerIndex: 0, hash: account.getUserOpHashWithoutChainId(userOp)});
+
+        vm.chainId(otherChainId);
+        _handleOp(userOp);
+
+        CoinbaseSmartWalletFrames upgraded = CoinbaseSmartWalletFrames(payable(address(account)));
+        assertEq(upgraded.implementation(), address(framesImplementation));
+        assertEq(upgraded.ownerAtIndex(1), leanSphincsKey);
+    }
+
     /// @notice A passkey-only v1 account upgrades and adds a leanSPHINCS owner with one passkey signature.
     /// @dev The only first step open to a passkey-only account: a UserOperation, because v1 code cannot approve a
     ///      frame transaction. The new owner is added by the upgrade's initialization call.

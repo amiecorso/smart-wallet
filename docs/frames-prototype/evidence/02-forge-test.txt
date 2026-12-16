@@ -10,59 +10,75 @@ Ran 6 tests for test/MultiOwnable/AddOwnerAddress.t.sol:AddOwnerAddressTest
 [PASS] testRevertsIfCalledByNonOwner() (gas: 13315)
 [PASS] testSetsIsOwner() (gas: 94340)
 [PASS] testSetsOwnerAtIndex() (gas: 97345)
-Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 499.21µs (217.37µs CPU time)
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 524.29µs (223.33µs CPU time)
 Ran 2 tests for test/CoinbaseSmartWallet/CanSkipChainIdValidation.t.sol:TestCanSkipChainIdValidation
 [PASS] test_approvedSelectorsReturnTrue() (gas: 20637)
 [PASS] test_otherSelectorsReturnFalse() (gas: 13631)
-Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 726.50µs (43.13µs CPU time)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 782.96µs (41.92µs CPU time)
 Ran 2 tests for test/ERC1271InputGenerator.t.sol:CoinbaseSmartWallet1271InputGeneratorTest
 [PASS] testGetReplaySafeHashForDeployedAccount() (gas: 321780)
 [PASS] testGetReplaySafeHashForUndeployedAccount() (gas: 306564)
-Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 511.88µs (208.75µs CPU time)
-Ran 2 tests for test/frames/v1-parity/CanSkipChainIdValidationAfterUpgrade.t.sol:CanSkipChainIdValidationAfterUpgradeTest
-[PASS] test_approvedSelectorsReturnTrue() (gas: 26582)
-[PASS] test_otherSelectorsReturnFalse() (gas: 18709)
-Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 1.33ms (49.63µs CPU time)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 470.38µs (164.58µs CPU time)
+Ran 2 tests for test/CoinbaseSmartWallet/Initialize.t.sol:TestInitialize
+[PASS] testInitialize() (gas: 22939)
+[PASS] test_cannotInitImplementation() (gas: 4597308)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 1.65ms (259.79µs CPU time)
+Ran 1 test for test/CoinbaseSmartWallet/UpgradeToAndCall.t.sol:TestUpgradeToAndCall
+[PASS] testUpgradeToAndCall() (gas: 26537)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 901.63µs (24.92µs CPU time)
+Ran 2 tests for test/ERC1271.t.sol:ERC1271Test
+[PASS] test_returnsExpectedDomainHashWhenProxy() (gas: 23618)
+[PASS] test_static() (gas: 5038825)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 1.78ms (885.13µs CPU time)
 Ran 4 tests for test/gas/EndToEnd.t.sol:EndToEndTest
 [PASS] test_transfer_erc20_baseAccount() (gas: 409558)
 [PASS] test_transfer_erc20_eoa() (gas: 114141)
 [PASS] test_transfer_native_baseAccount() (gas: 296380)
 [PASS] test_transfer_native_eoa() (gas: 26244)
-Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 1.63ms (780.25µs CPU time)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 1.93ms (759.13µs CPU time)
+Ran 2 tests for test/CoinbaseSmartWallet/Execute.t.sol:TestExecuteWithoutChainIdValidation
+[PASS] testExecute() (gas: 587208)
+[PASS] test_revertsWithReservedNonce() (gas: 87228)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 850.08µs (244.62µs CPU time)
+Ran 2 tests for test/frames/v1-parity/CanSkipChainIdValidationAfterUpgrade.t.sol:CanSkipChainIdValidationAfterUpgradeTest
+[PASS] test_approvedSelectorsReturnTrue() (gas: 26582)
+[PASS] test_otherSelectorsReturnFalse() (gas: 18709)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 2.95ms (355.42µs CPU time)
+Ran 2 tests for test/frames/v1-parity/ExecuteAfterUpgrade.t.sol:ExecuteAfterUpgradeTest
+[PASS] testExecute() (gas: 592882)
+[PASS] test_revertsWithReservedNonce() (gas: 92429)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 1.45ms (239.92µs CPU time)
 Ran 5 tests for test/CoinbaseSmartWallet/ExecuteWithoutChainIdValidation.t.sol:TestExecuteWithoutChainIdValidation
 [PASS] test_reverts_whenCallerNotEntryPoint() (gas: 11407)
 [PASS] test_reverts_whenOneCallReverts() (gas: 475054)
 [PASS] test_reverts_whenOneSelectorNotApproved() (gas: 183931)
 [PASS] test_reverts_whenSelectorNotApproved() (gas: 108819)
 [PASS] test_succeeds_whenSelectorAllowed() (gas: 440590)
-Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 1.73ms (398.58µs CPU time)
-Ran 1 test for test/CoinbaseSmartWallet/Implementation.t.sol:TestImplementation
-[PASS] testImplementation() (gas: 12896)
-Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.77ms (23.54µs CPU time)
-Ran 2 tests for test/CoinbaseSmartWallet/Initialize.t.sol:TestInitialize
-[PASS] testInitialize() (gas: 22939)
-[PASS] test_cannotInitImplementation() (gas: 4597308)
-Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 1.88ms (488.21µs CPU time)
-Ran 3 tests for test/MultiOwnable/Initialize.t.sol:MultiOwnableInitializeTest
-[PASS] testRevertsIfLength32ButLargerThanAddress() (gas: 83336)
-[PASS] testRevertsIfLength32NotAddress() (gas: 83255)
-[PASS] testRevertsIfLengthNot32Or64() (gas: 105695)
-Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 181.17µs (69.33µs CPU time)
-Ran 2 tests for test/CoinbaseSmartWallet/Execute.t.sol:TestExecuteWithoutChainIdValidation
-[PASS] testExecute() (gas: 587208)
-[PASS] test_revertsWithReservedNonce() (gas: 87228)
-Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 2.05ms (650.29µs CPU time)
-Ran 2 tests for test/ERC1271.t.sol:ERC1271Test
-[PASS] test_returnsExpectedDomainHashWhenProxy() (gas: 23618)
-[PASS] test_static() (gas: 5038825)
-Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 847.21µs (339.00µs CPU time)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 968.50µs (376.17µs CPU time)
 Ran 5 tests for test/frames/v1-parity/ExecuteWithoutChainIdValidationAfterUpgrade.t.sol:ExecuteWithoutChainIdValidationAfterUpgradeTest
 [PASS] test_reverts_whenCallerNotEntryPoint() (gas: 16179)
 [PASS] test_reverts_whenOneCallReverts() (gas: 480984)
 [PASS] test_reverts_whenOneSelectorNotApproved() (gas: 189605)
 [PASS] test_reverts_whenSelectorNotApproved() (gas: 113913)
 [PASS] test_succeeds_whenSelectorAllowed() (gas: 447347)
-Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 1.60ms (393.46µs CPU time)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 1.55ms (383.88µs CPU time)
+Ran 7 tests for test/MultiOwnable/RemoveLastOwner.t.sol:RemoveLastOwnerTest
+[PASS] test_emitsRemoveOwner() (gas: 52621)
+[PASS] test_removesOwner() (gas: 52383)
+[PASS] test_removesOwnerAtIndex() (gas: 53221)
+[PASS] test_revert_whenCalledByNonOwner(address) (runs: 256, μ: 20652, ~: 20652)
+[PASS] test_revert_whenNoOwnerAtIndex() (gas: 50014)
+[PASS] test_revert_whenWrongOwnerAtIndex() (gas: 37450)
+[PASS] test_reverts_whenNotLastOwner() (gas: 127056)
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 10.17ms (10.31ms CPU time)
+Ran 1 test for test/CoinbaseSmartWallet/Implementation.t.sol:TestImplementation
+[PASS] testImplementation() (gas: 12896)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.57ms (21.46µs CPU time)
+Ran 3 tests for test/MultiOwnable/Initialize.t.sol:MultiOwnableInitializeTest
+[PASS] testRevertsIfLength32ButLargerThanAddress() (gas: 83336)
+[PASS] testRevertsIfLength32NotAddress() (gas: 83255)
+[PASS] testRevertsIfLengthNot32Or64() (gas: 105695)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 356.33µs (159.88µs CPU time)
 Ran 9 tests for test/CoinbaseSmartWallet/IsValidSignature.t.sol:TestIsValidSignature
 [PASS] testReturnsInvalidIfPasskeySigButWrongOwnerLength() (gas: 50912)
 [PASS] testRevertsIfEthereumSignatureButWrongOwnerLength() (gas: 29788)
@@ -73,7 +89,24 @@ Ran 9 tests for test/CoinbaseSmartWallet/IsValidSignature.t.sol:TestIsValidSigna
 [PASS] testValidateSignatureWithPasskeySigner() (gas: 275434)
 [PASS] testValidateSignatureWithPasskeySignerFailsBadOwnerIndex() (gas: 46521)
 [PASS] testValidateSignatureWithPasskeySignerFailsWithWrongBadSignature() (gas: 270588)
-Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 10.30ms (9.08ms CPU time)
+Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 11.00ms (9.75ms CPU time)
+Ran 7 tests for test/MultiOwnable/RemoveOwnerAtIndex.t.sol:RemoveOwnerAtIndexTest
+[PASS] test_emitsRemoveOwner() (gas: 57775)
+[PASS] test_removesOwner() (gas: 57349)
+[PASS] test_removesOwnerAtIndex() (gas: 57914)
+[PASS] test_revert_whenCalledByNonOwner(address) (runs: 256, μ: 20674, ~: 20674)
+[PASS] test_revert_whenNoOwnerAtIndex() (gas: 35018)
+[PASS] test_revert_whenWrongOwnerAtIndex() (gas: 40657)
+[PASS] test_reverts_ifIsLastOwner() (gas: 8529792)
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 14.44ms (24.65ms CPU time)
+Ran 6 tests for test/CoinbaseSmartWallet/ValidateUserOp.t.sol:TestValidateUserOp
+[PASS] test_reverts_whenReplayableNonceKeyInvalidForSelector() (gas: 17983)
+[PASS] test_reverts_whenSelectorInvalidForReplayableNonceKey() (gas: 19057)
+[PASS] test_reverts_whenUpgradeToImplementationWithNoCode(address) (runs: 256, μ: 30305, ~: 30315)
+[PASS] test_succeedsWithEOASigner() (gas: 687856)
+[PASS] test_succeedsWithPasskeySigner() (gas: 854583)
+[PASS] test_succeeds_whenUpgradeToImplementationWithCode() (gas: 4688457)
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 14.26ms (13.64ms CPU time)
 Ran 9 tests for test/frames/v1-parity/IsValidSignatureAfterUpgrade.t.sol:IsValidSignatureAfterUpgradeTest
 [PASS] testReturnsInvalidIfPasskeySigButWrongOwnerLength() (gas: 56124)
 [PASS] testRevertsIfEthereumSignatureButWrongOwnerLength() (gas: 34917)
@@ -84,46 +117,7 @@ Ran 9 tests for test/frames/v1-parity/IsValidSignatureAfterUpgrade.t.sol:IsValid
 [PASS] testValidateSignatureWithPasskeySigner() (gas: 274316)
 [PASS] testValidateSignatureWithPasskeySignerFailsBadOwnerIndex() (gas: 51738)
 [PASS] testValidateSignatureWithPasskeySignerFailsWithWrongBadSignature() (gas: 277066)
-Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 4.51ms (3.29ms CPU time)
-Ran 6 tests for test/frames/v1-parity/ValidateUserOpAfterUpgrade.t.sol:ValidateUserOpAfterUpgradeTest
-[PASS] test_reverts_whenReplayableNonceKeyInvalidForSelector() (gas: 23766)
-[PASS] test_reverts_whenSelectorInvalidForReplayableNonceKey() (gas: 24184)
-[PASS] test_reverts_whenUpgradeToImplementationWithNoCode(address) (runs: 256, μ: 35850, ~: 35850)
-[PASS] test_succeedsWithEOASigner() (gas: 694044)
-[PASS] test_succeedsWithPasskeySigner() (gas: 860073)
-[PASS] test_succeeds_whenUpgradeToImplementationWithCode() (gas: 4693990)
-Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 24.52ms (24.82ms CPU time)
-Ran 7 tests for test/MultiOwnable/RemoveOwnerAtIndex.t.sol:RemoveOwnerAtIndexTest
-[PASS] test_emitsRemoveOwner() (gas: 57775)
-[PASS] test_removesOwner() (gas: 57349)
-[PASS] test_removesOwnerAtIndex() (gas: 57914)
-[PASS] test_revert_whenCalledByNonOwner(address) (runs: 256, μ: 20674, ~: 20674)
-[PASS] test_revert_whenNoOwnerAtIndex() (gas: 35018)
-[PASS] test_revert_whenWrongOwnerAtIndex() (gas: 40657)
-[PASS] test_reverts_ifIsLastOwner() (gas: 8529792)
-Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 22.65ms (22.44ms CPU time)
-Ran 4 tests for test/frames/unit/CoinbaseSmartWalletFrames/frameClaimFor.t.sol:FrameClaimForTest
-[PASS] test_frameClaimFor_revert_unknownOwnerLength(bytes) (runs: 256, μ: 19376, ~: 13573)
-[PASS] test_frameClaimFor_success_addressOwner(address) (runs: 256, μ: 8515, ~: 8515)
-[PASS] test_frameClaimFor_success_leanSphincsOwner(bytes32,bytes4) (runs: 256, μ: 8738, ~: 8738)
-[PASS] test_frameClaimFor_success_passkeyOwner(uint256,uint256) (runs: 256, μ: 11007, ~: 11007)
-Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 25.06ms (29.36ms CPU time)
-Ran 2 tests for test/frames/v1-parity/ExecuteAfterUpgrade.t.sol:ExecuteAfterUpgradeTest
-[PASS] testExecute() (gas: 592882)
-[PASS] test_revertsWithReservedNonce() (gas: 92429)
-Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 27.86ms (608.75µs CPU time)
-Ran 7 tests for test/MultiOwnable/RemoveLastOwner.t.sol:RemoveLastOwnerTest
-[PASS] test_emitsRemoveOwner() (gas: 52621)
-[PASS] test_removesOwner() (gas: 52383)
-[PASS] test_removesOwnerAtIndex() (gas: 53221)
-[PASS] test_revert_whenCalledByNonOwner(address) (runs: 256, μ: 20652, ~: 20652)
-[PASS] test_revert_whenNoOwnerAtIndex() (gas: 50014)
-[PASS] test_revert_whenWrongOwnerAtIndex() (gas: 37450)
-[PASS] test_reverts_whenNotLastOwner() (gas: 127056)
-Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 26.51ms (26.42ms CPU time)
-Ran 1 test for test/CoinbaseSmartWallet/UpgradeToAndCall.t.sol:TestUpgradeToAndCall
-[PASS] testUpgradeToAndCall() (gas: 26537)
-Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 854.96µs (19.88µs CPU time)
+Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 9.78ms (7.46ms CPU time)
 Ran 6 tests for test/MultiOwnable/AddOwnerPublicKey.t.sol:AddOwnerPublicKeyTest
 [PASS] testEmitsAddOwner() (gas: 119224)
 [PASS] testFuzzIsOwnerPublicKey(bytes32,bytes32) (runs: 256, μ: 120409, ~: 120409)
@@ -131,82 +125,54 @@ Ran 6 tests for test/MultiOwnable/AddOwnerPublicKey.t.sol:AddOwnerPublicKeyTest
 [PASS] testRevertsIfCalledByNonOwner() (gas: 13468)
 [PASS] testSetsIsOwner() (gas: 117612)
 [PASS] testSetsOwnerAtIndex() (gas: 120856)
-Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 36.89ms (36.72ms CPU time)
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 27.58ms (27.37ms CPU time)
+Ran 4 tests for test/frames/unit/CoinbaseSmartWalletFrames/frameClaimFor.t.sol:FrameClaimForTest
+[PASS] test_frameClaimFor_revert_unknownOwnerLength(bytes) (runs: 256, μ: 21321, ~: 13573)
+[PASS] test_frameClaimFor_success_addressOwner(address) (runs: 256, μ: 8515, ~: 8515)
+[PASS] test_frameClaimFor_success_leanSphincsOwner(bytes32,bytes4) (runs: 256, μ: 8738, ~: 8738)
+[PASS] test_frameClaimFor_success_passkeyOwner(uint256,uint256) (runs: 256, μ: 11007, ~: 11007)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 21.21ms (19.57ms CPU time)
+Ran 6 tests for test/frames/unit/CoinbaseSmartWalletFrames/addOwnerLeanSphincs.t.sol:AddOwnerLeanSphincsTest
+[PASS] test_addOwnerLeanSphincs_revert_alreadyOwner(bytes32,bytes4) (runs: 256, μ: 112628, ~: 121257)
+[PASS] test_addOwnerLeanSphincs_revert_invalidLength(bytes) (runs: 256, μ: 27012, ~: 17304)
+[PASS] test_addOwnerLeanSphincs_revert_unauthorized(address,bytes32,bytes4) (runs: 256, μ: 21496, ~: 21496)
+[PASS] test_addOwnerLeanSphincs_success_addressOwner(bytes32,bytes4) (runs: 256, μ: 114935, ~: 122476)
+[PASS] test_addOwnerLeanSphincs_success_selfCall(bytes32,bytes4) (runs: 256, μ: 130678, ~: 138063)
+[PASS] test_removeOwnerAtIndex_success_leanSphincsOwner(bytes32,bytes4) (runs: 256, μ: 121245, ~: 126140)
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 71.24ms (73.79ms CPU time)
+Ran 3 tests for test/CoinbaseSmartWallet/ExecuteBatch.t.sol:TestExecuteWithoutChainIdValidation
+[PASS] testExecuteBatch() (gas: 1087434)
+[PASS] testExecuteBatch(uint256) (runs: 256, μ: 5659693, ~: 5479506)
+[PASS] test__codesize() (gas: 65702)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 77.11ms (76.53ms CPU time)
+Ran 6 tests for test/frames/v1-parity/ValidateUserOpAfterUpgrade.t.sol:ValidateUserOpAfterUpgradeTest
+[PASS] test_reverts_whenReplayableNonceKeyInvalidForSelector() (gas: 23766)
+[PASS] test_reverts_whenSelectorInvalidForReplayableNonceKey() (gas: 24184)
+[PASS] test_reverts_whenUpgradeToImplementationWithNoCode(address) (runs: 256, μ: 35850, ~: 35850)
+[PASS] test_succeedsWithEOASigner() (gas: 694044)
+[PASS] test_succeedsWithPasskeySigner() (gas: 860073)
+[PASS] test_succeeds_whenUpgradeToImplementationWithCode() (gas: 4693990)
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 89.40ms (89.57ms CPU time)
 Ran 6 tests for test/frames/v1-parity/OwnerManagementAfterUpgrade.t.sol:OwnerManagementAfterUpgradeTest
 [PASS] test_addOwnerAddress_revert_unauthorized(address,address) (runs: 256, μ: 20610, ~: 20610)
 [PASS] test_addOwnerAddress_success_selfCall(address) (runs: 256, μ: 112408, ~: 112408)
-[PASS] test_addOwnerPublicKey_success_addressOwner(bytes32,bytes32) (runs: 256, μ: 132982, ~: 132982)
+[PASS] test_addOwnerPublicKey_success_addressOwner(bytes32,bytes32) (runs: 256, μ: 132904, ~: 132982)
 [PASS] test_removeLastOwner_success_selfCall() (gas: 74906)
 [PASS] test_removeOwnerAtIndex_revert_lastOwner() (gas: 58578)
 [PASS] test_removeOwnerAtIndex_success_selfCall() (gas: 61393)
-Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 31.85ms (51.92ms CPU time)
-Ran 3 tests for test/frames/unit/CoinbaseSmartWalletFrames/constructor.t.sol:ConstructorTest
-[PASS] test_constructor_revert_frameOpsNotDeployed(address) (runs: 256, μ: 126043, ~: 126043)
-[PASS] test_constructor_revert_passkeyProofVerifierNotDeployed(address) (runs: 256, μ: 128617, ~: 128647)
-[PASS] test_constructor_success_setsImmutables() (gas: 5171467)
-Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 50.36ms (76.71ms CPU time)
-Ran 6 tests for test/CoinbaseSmartWallet/ValidateUserOp.t.sol:TestValidateUserOp
-[PASS] test_reverts_whenReplayableNonceKeyInvalidForSelector() (gas: 17983)
-[PASS] test_reverts_whenSelectorInvalidForReplayableNonceKey() (gas: 19057)
-[PASS] test_reverts_whenUpgradeToImplementationWithNoCode(address) (runs: 256, μ: 30315, ~: 30315)
-[PASS] test_succeedsWithEOASigner() (gas: 687856)
-[PASS] test_succeedsWithPasskeySigner() (gas: 854583)
-[PASS] test_succeeds_whenUpgradeToImplementationWithCode() (gas: 4688457)
-Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 21.93ms (23.43ms CPU time)
-Ran 6 tests for test/frames/unit/CoinbaseSmartWalletFrames/addOwnerLeanSphincs.t.sol:AddOwnerLeanSphincsTest
-[PASS] test_addOwnerLeanSphincs_revert_alreadyOwner(bytes32,bytes4) (runs: 256, μ: 112239, ~: 121257)
-[PASS] test_addOwnerLeanSphincs_revert_invalidLength(bytes) (runs: 256, μ: 27008, ~: 17304)
-[PASS] test_addOwnerLeanSphincs_revert_unauthorized(address,bytes32,bytes4) (runs: 256, μ: 21496, ~: 21496)
-[PASS] test_addOwnerLeanSphincs_success_addressOwner(bytes32,bytes4) (runs: 256, μ: 115013, ~: 122476)
-[PASS] test_addOwnerLeanSphincs_success_selfCall(bytes32,bytes4) (runs: 256, μ: 130289, ~: 138063)
-[PASS] test_removeOwnerAtIndex_success_leanSphincsOwner(bytes32,bytes4) (runs: 256, μ: 120627, ~: 126140)
-Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 143.51ms (240.40ms CPU time)
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 71.78ms (126.87ms CPU time)
 Ran 5 tests for test/frames/unit/WebAuthnProofVerifier/fallback.t.sol:FallbackTest
 [PASS] test_fallback_revert_assertionOverAnotherMessage(bytes32,bytes32) (runs: 256, μ: 57774, ~: 57774)
-[PASS] test_fallback_revert_inputShorterThanClaim(bytes) (runs: 256, μ: 9444, ~: 9424)
+[PASS] test_fallback_revert_inputShorterThanClaim(bytes) (runs: 256, μ: 9442, ~: 9424)
 [PASS] test_fallback_revert_keyDoesNotNamePublicKey(bytes32,bytes32) (runs: 256, μ: 51549, ~: 51549)
-[PASS] test_fallback_revert_nonZeroPadding(bytes32,uint256,uint256,uint8) (runs: 256, μ: 61839, ~: 62053)
-[PASS] test_fallback_success_validAssertion(bytes32,uint256) (runs: 256, μ: 275315, ~: 275280)
-Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 332.22ms (608.51ms CPU time)
-Ran 8 tests for test/frames/unit/CoinbaseSmartWalletFrames/upgradeToAndCall.t.sol:UpgradeToAndCallTest
-[PASS] test_upgradeToAndCall_revert_implementationDeclaresNoOwnerStorage() (gas: 25465)
-[PASS] test_upgradeToAndCall_revert_implementationDeclaresOtherOwnerStorage(bytes32) (runs: 256, μ: 240216, ~: 240216)
-[PASS] test_upgradeToAndCall_revert_implementationHasNoCode(address) (runs: 256, μ: 19748, ~: 19768)
-[PASS] test_upgradeToAndCall_revert_initializerAddsOwner(address) (runs: 256, μ: 140629, ~: 140629)
-[PASS] test_upgradeToAndCall_revert_initializerRemovesOwner() (gas: 103760)
-[PASS] test_upgradeToAndCall_revert_unauthorized(address) (runs: 256, μ: 22947, ~: 22947)
-[PASS] test_upgradeToAndCall_success_compatibleImplementation() (gas: 99283)
-[PASS] test_upgradeToAndCall_success_initializerLeavesOwners(uint256) (runs: 256, μ: 103823, ~: 103823)
-Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 354.25ms (351.85ms CPU time)
-Ran 9 tests for test/frames/unit/CoinbaseSmartWalletFrames/approveFrameTransaction.t.sol:ApproveFrameTransactionTest
-[PASS] test_approveFrameTransaction_revert_approvalRefused(uint256) (runs: 256, μ: 5771921, ~: 5771885)
-[PASS] test_approveFrameTransaction_revert_claimProvenForAnotherOwner(uint256) (runs: 256, μ: 347153, ~: 347122)
-[PASS] test_approveFrameTransaction_revert_noOwnerAtIndex(uint256,uint256) (runs: 256, μ: 316193, ~: 316153)
-[PASS] test_approveFrameTransaction_revert_notEntryPoint(address,uint256,uint256) (runs: 256, μ: 310819, ~: 310757)
-[PASS] test_approveFrameTransaction_revert_notFrameTransaction(uint256) (runs: 257, μ: 1024428760, ~: 1024428799)
-[PASS] test_approveFrameTransaction_revert_ownerClaimNotProven(uint256) (runs: 256, μ: 320227, ~: 320194)
-[PASS] test_approveFrameTransaction_success_addressOwner(uint256) (runs: 256, μ: 346969, ~: 346929)
-[PASS] test_approveFrameTransaction_success_leanSphincsOwner(uint256,bytes32) (runs: 256, μ: 445177, ~: 445197)
-[PASS] test_approveFrameTransaction_success_passkeyOwner(uint256) (runs: 256, μ: 350044, ~: 349992)
-Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 361.52ms (889.83ms CPU time)
-Ran 6 tests for test/frames/integration/upgradeFromV1.t.sol:UpgradeFromV1Test
-[PASS] test_upgradeFromV1_revert_implementationHasNoCode(uint256,address) (runs: 256, μ: 303826, ~: 303768)
-[PASS] test_upgradeFromV1_success_erc1271SignatureStaysValid(uint256,bytes32) (runs: 256, μ: 340292, ~: 340225)
-[PASS] test_upgradeFromV1_success_passkeyOnlyAccountAddsLeanSphincsOwner(bytes32,bytes4) (runs: 256, μ: 671507, ~: 676331)
-[PASS] test_upgradeFromV1_success_preservesOwners(uint256,address[]) (runs: 256, μ: 1003836, ~: 1057287)
-[PASS] test_upgradeFromV1_success_userOperationStillExecutes(uint256,bytes32) (runs: 256, μ: 911600, ~: 911564)
-[PASS] test_upgradeFromV1_success_writesOnlyImplementationSlot(uint256) (runs: 256, μ: 310230, ~: 310197)
-Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 425.12ms (1.68s CPU time)
-Ran 3 tests for test/CoinbaseSmartWallet/ExecuteBatch.t.sol:TestExecuteWithoutChainIdValidation
-[PASS] testExecuteBatch() (gas: 1087434)
-[PASS] testExecuteBatch(uint256) (runs: 256, μ: 5578797, ~: 5414963)
-[PASS] test__codesize() (gas: 65702)
-Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 451.18ms (450.55ms CPU time)
+[PASS] test_fallback_revert_nonZeroPadding(bytes32,uint256,uint256,uint8) (runs: 256, μ: 61986, ~: 62057)
+[PASS] test_fallback_success_validAssertion(bytes32,uint256) (runs: 256, μ: 275455, ~: 275355)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 423.73ms (816.99ms CPU time)
 Ran 12 tests for test/CoinbaseSmartWalletFactory.t.sol:CoinbaseSmartWalletFactoryTest
 [PASS] testDeployDeterministicPassValues() (gas: 278647)
 [PASS] test_CreateAccount_ReturnsPredeterminedAddress_WhenAccountAlreadyExists() (gas: 302620)
 [PASS] test_RevertsIfLength32ButLargerThanAddress() (gas: 312891)
-[PASS] test_constructor_revertsIfImplementationIsNotDeployed(address) (runs: 256, μ: 40046, ~: 40046)
+[PASS] test_constructor_revertsIfImplementationIsNotDeployed(address) (runs: 256, μ: 40036, ~: 40046)
 [PASS] test_constructor_setsImplementation(address) (runs: 256, μ: 548238, ~: 548238)
 [PASS] test_createAccountDeploysToPredeterminedAddress() (gas: 281841)
 [PASS] test_createAccountSetsOwnersCorrectly() (gas: 293368)
@@ -215,17 +181,52 @@ Ran 12 tests for test/CoinbaseSmartWalletFactory.t.sol:CoinbaseSmartWalletFactor
 [PASS] test_implementation_returnsExpectedAddress() (gas: 7992)
 [PASS] test_initCodeHash() (gas: 8307)
 [PASS] test_revertsIfNoOwners() (gas: 30019)
-Suite result: ok. 12 passed; 0 failed; 0 skipped; finished in 462.73ms (842.16ms CPU time)
-Ran 31 test suites in 463.72ms (2.83s CPU time): 151 tests passed, 0 failed, 0 skipped (151 total tests)
+Suite result: ok. 12 passed; 0 failed; 0 skipped; finished in 446.49ms (165.81ms CPU time)
+Ran 3 tests for test/frames/unit/CoinbaseSmartWalletFrames/constructor.t.sol:ConstructorTest
+[PASS] test_constructor_revert_frameOpsNotDeployed(address) (runs: 256, μ: 126043, ~: 126043)
+[PASS] test_constructor_revert_passkeyProofVerifierNotDeployed(address) (runs: 256, μ: 128627, ~: 128647)
+[PASS] test_constructor_success_setsImmutables() (gas: 5171467)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 399.90ms (35.45ms CPU time)
+Ran 9 tests for test/frames/unit/CoinbaseSmartWalletFrames/approveFrameTransaction.t.sol:ApproveFrameTransactionTest
+[PASS] test_approveFrameTransaction_revert_approvalRefused(uint256) (runs: 256, μ: 5771936, ~: 5771885)
+[PASS] test_approveFrameTransaction_revert_claimProvenForAnotherOwner(uint256) (runs: 256, μ: 347153, ~: 347122)
+[PASS] test_approveFrameTransaction_revert_noOwnerAtIndex(uint256,uint256) (runs: 256, μ: 316200, ~: 316153)
+[PASS] test_approveFrameTransaction_revert_notEntryPoint(address,uint256,uint256) (runs: 256, μ: 310805, ~: 310757)
+[PASS] test_approveFrameTransaction_revert_notFrameTransaction(uint256) (runs: 257, μ: 1024428746, ~: 1024428799)
+[PASS] test_approveFrameTransaction_revert_ownerClaimNotProven(uint256) (runs: 256, μ: 320222, ~: 320194)
+[PASS] test_approveFrameTransaction_success_addressOwner(uint256) (runs: 256, μ: 346977, ~: 346929)
+[PASS] test_approveFrameTransaction_success_leanSphincsOwner(uint256,bytes32) (runs: 256, μ: 445236, ~: 445197)
+[PASS] test_approveFrameTransaction_success_passkeyOwner(uint256) (runs: 256, μ: 350035, ~: 349992)
+Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 449.64ms (938.72ms CPU time)
+Ran 8 tests for test/frames/unit/CoinbaseSmartWalletFrames/upgradeToAndCall.t.sol:UpgradeToAndCallTest
+[PASS] test_upgradeToAndCall_revert_implementationDeclaresNoOwnerStorage() (gas: 25465)
+[PASS] test_upgradeToAndCall_revert_implementationDeclaresOtherOwnerStorage(bytes32) (runs: 256, μ: 240216, ~: 240216)
+[PASS] test_upgradeToAndCall_revert_implementationHasNoCode(address) (runs: 256, μ: 19768, ~: 19768)
+[PASS] test_upgradeToAndCall_revert_initializerAddsOwner(address) (runs: 256, μ: 140629, ~: 140629)
+[PASS] test_upgradeToAndCall_revert_initializerRemovesOwner() (gas: 103760)
+[PASS] test_upgradeToAndCall_revert_unauthorized(address) (runs: 256, μ: 22947, ~: 22947)
+[PASS] test_upgradeToAndCall_success_compatibleImplementation() (gas: 99283)
+[PASS] test_upgradeToAndCall_success_initializerLeavesOwners(uint256) (runs: 256, μ: 103823, ~: 103823)
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 712.44ms (713.84ms CPU time)
+Ran 7 tests for test/frames/integration/upgradeFromV1.t.sol:UpgradeFromV1Test
+[PASS] test_upgradeFromV1_revert_implementationHasNoCode(uint256,address) (runs: 256, μ: 303818, ~: 303768)
+[PASS] test_upgradeFromV1_success_erc1271SignatureStaysValid(uint256,bytes32) (runs: 256, μ: 340251, ~: 340225)
+[PASS] test_upgradeFromV1_success_passkeyOnlyAccountAddsLeanSphincsOwner(bytes32,bytes4) (runs: 256, μ: 670774, ~: 675909)
+[PASS] test_upgradeFromV1_success_preservesOwners(uint256,address[]) (runs: 256, μ: 989915, ~: 1054484)
+[PASS] test_upgradeFromV1_success_replayableUserOpAddsLeanSphincsOwner(bytes32,bytes4,uint64) (runs: 256, μ: 676282, ~: 681011)
+[PASS] test_upgradeFromV1_success_userOperationStillExecutes(uint256,bytes32) (runs: 256, μ: 911423, ~: 911542)
+[PASS] test_upgradeFromV1_success_writesOnlyImplementationSlot(uint256) (runs: 256, μ: 310248, ~: 310197)
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 736.59ms (2.52s CPU time)
+Ran 31 test suites in 738.13ms (3.60s CPU time): 152 tests passed, 0 failed, 0 skipped (152 total tests)
 
 $ cd frames-client && bun test
-(pass) a transaction mined on hegota-devnet-0 hashes to the hash the network reported [2.64ms]
-(pass) the gas arithmetic reproduces the gas the network charged it [0.21ms]
-(pass) EIP-8141 hash vector: no-proofs [0.49ms]
-(pass) EIP-8141 hash vector: empty-proof [0.22ms]
-(pass) EIP-8141 hash vector: mixed [0.21ms]
+(pass) a transaction mined on hegota-devnet-0 hashes to the hash the network reported [2.14ms]
+(pass) the gas arithmetic reproduces the gas the network charged it [0.25ms]
+(pass) EIP-8141 hash vector: no-proofs [0.45ms]
+(pass) EIP-8141 hash vector: empty-proof [0.25ms]
+(pass) EIP-8141 hash vector: mixed [0.24ms]
 (pass) EIP-8141 hash vector: replace-sighash-proof [0.11ms]
-(pass) EIP-8141 hash vector: replace-explicit-proof [0.07ms]
+(pass) EIP-8141 hash vector: replace-explicit-proof [0.11ms]
  7 pass
  0 fail
-Ran 7 tests across 2 files. [103.00ms]
+Ran 7 tests across 2 files. [100.00ms]
