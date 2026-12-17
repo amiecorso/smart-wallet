@@ -4,11 +4,13 @@ pragma solidity 0.8.23;
 import {CoinbaseSmartWallet} from "../CoinbaseSmartWallet.sol";
 import {MultiOwnableStorage} from "../MultiOwnable.sol";
 import {FrameOps} from "./FrameOps.sol";
+import {ILeanSphincsVerifier} from "./ILeanSphincsVerifier.sol";
 
 /// @title Coinbase Smart Wallet, frames prototype
 ///
 /// @notice A Coinbase Smart Wallet implementation that can also send EIP-8141 frame transactions and hold a
-///         leanSPHINCS owner. Experimental: not audited and not for production use.
+///         leanSPHINCS owner, which signs frame transactions, UserOperations and ERC-1271 messages. Experimental:
+///         not audited and not for production use.
 ///
 /// @author Coinbase (https://github.com/coinbase/smart-wallet)
 contract CoinbaseSmartWalletFrames is CoinbaseSmartWallet {
@@ -27,12 +29,19 @@ contract CoinbaseSmartWalletFrames is CoinbaseSmartWallet {
     /// @notice Byte length of an owner that is a leanSPHINCS public key.
     uint256 public constant LEANSPHINCS_OWNER_LENGTH = 36;
 
+    /// @notice Byte length of each half of a leanSPHINCS public key: `PK.seed`, then `PK.root`.
+    uint256 public constant LEANSPHINCS_KEY_HALF_LENGTH = 18;
+
     /// @notice Helper contract that executes the EIP-8141 instructions (`FrameOps.yul`).
     address public immutable FRAME_OPS;
 
     /// @notice Verifier contract whose proof-frame claims this account accepts for passkey owners. Its claim key is
     ///         `keccak256(x || y)`.
     address public immutable PASSKEY_PROOF_VERIFIER;
+
+    /// @notice Contract that verifies a leanSPHINCS signature in the EVM (`vendor/lean-sphincs`). ERC-4337 and
+    ///         ERC-1271 validation use it, because the EIP-8141 protocol verifier answers only to a proof frame.
+    address public immutable LEANSPHINCS_EVM_VERIFIER;
 
     /// @notice Thrown when a constructor argument has no deployed code.
     error NotDeployed(address account);
@@ -49,18 +58,21 @@ contract CoinbaseSmartWalletFrames is CoinbaseSmartWallet {
     /// @notice Thrown when an upgrade's initialization call changed the owner set.
     error OwnersChangedDuringUpgrade();
 
-    /// @notice Sets the EIP-8141 helper and the passkey proof verifier.
+    /// @notice Sets the EIP-8141 helper and the two verifier contracts.
     ///
-    /// @dev Reverts with `NotDeployed` when either address has no code.
+    /// @dev Reverts with `NotDeployed` when an address has no code.
     ///
-    /// @param frameOps             The deployed `FrameOps.yul` helper.
-    /// @param passkeyProofVerifier The deployed `WebAuthnProofVerifier`.
-    constructor(address frameOps, address passkeyProofVerifier) {
+    /// @param frameOps               The deployed `FrameOps.yul` helper.
+    /// @param passkeyProofVerifier   The deployed `WebAuthnProofVerifier`.
+    /// @param leanSphincsEvmVerifier The deployed `LeanSphincs` verifier.
+    constructor(address frameOps, address passkeyProofVerifier, address leanSphincsEvmVerifier) {
         if (frameOps.code.length == 0) revert NotDeployed(frameOps);
         if (passkeyProofVerifier.code.length == 0) revert NotDeployed(passkeyProofVerifier);
+        if (leanSphincsEvmVerifier.code.length == 0) revert NotDeployed(leanSphincsEvmVerifier);
 
         FRAME_OPS = frameOps;
         PASSKEY_PROOF_VERIFIER = passkeyProofVerifier;
+        LEANSPHINCS_EVM_VERIFIER = leanSphincsEvmVerifier;
     }
 
     /// @notice Approves the current frame transaction when the owner at `ownerIndex` signed it. Called by a `VERIFY`
@@ -152,6 +164,36 @@ contract CoinbaseSmartWalletFrames is CoinbaseSmartWallet {
         // Solidity exposes a storage pointer's slot only in assembly.
         assembly ("memory-safe") {
             location := $.slot
+        }
+    }
+
+    /// @inheritdoc CoinbaseSmartWallet
+    ///
+    /// @dev Adds leanSPHINCS owners to v1's check, which ERC-4337 and ERC-1271 validation both use. A leanSPHINCS
+    ///      owner signs the 36-byte message `hash || 0x00000000`: the shape the EIP-8141 protocol verifier checks
+    ///      over a frame transaction's signature hash, so one signer serves both paths.
+    function _isValidSignature(bytes32 hash, bytes calldata signature) internal view virtual override returns (bool) {
+        SignatureWrapper memory sigWrapper = abi.decode(signature, (SignatureWrapper));
+        bytes memory owner = ownerAtIndex(sigWrapper.ownerIndex);
+        if (owner.length != LEANSPHINCS_OWNER_LENGTH) return super._isValidSignature(hash, signature);
+
+        (bytes32 seed, bytes32 root) = _leanSphincsKeyHalves(owner);
+        return ILeanSphincsVerifier(LEANSPHINCS_EVM_VERIFIER)
+            .verify({
+                seed: seed, root: root, messageHead: hash, messageTail: bytes32(0), signature: sigWrapper.signatureData
+            });
+    }
+
+    /// @notice Splits a leanSPHINCS public key, `PK.seed || PK.root`, into its halves, each at the start of a word.
+    ///
+    /// @param publicKey A public key of `LEANSPHINCS_OWNER_LENGTH` bytes.
+    ///
+    /// @return seed `PK.seed`, followed by zero bytes.
+    /// @return root `PK.root`, followed by zero bytes.
+    function _leanSphincsKeyHalves(bytes memory publicKey) internal pure virtual returns (bytes32 seed, bytes32 root) {
+        seed = bytes32(bytes18(publicKey));
+        for (uint256 i; i < LEANSPHINCS_KEY_HALF_LENGTH; i++) {
+            root |= bytes32(publicKey[LEANSPHINCS_KEY_HALF_LENGTH + i]) >> (8 * i);
         }
     }
 

@@ -1,0 +1,7 @@
+$ python3 script/frames/check-leansphincs-verifier.py --build
+source SHA-256          f12b0f0beafafae0b6d71f5877da4e96ccd5dbb5e083c8f817e3e257221bf50e
+matches upstream        True
+creation bytecode       11561 bytes, SHA-256 89c82c66b41204a11b010898d1221d3688d052ad25c4f40802414a3ac01e6e5a
+verify() selector       0xf2fd7e98, present: True
+rebuilt with            solc 0.8.39+commit.ce47f2c8, optimizer runs 1000000, via IR True, EVM cancun
+rebuilt bytecode equal  True

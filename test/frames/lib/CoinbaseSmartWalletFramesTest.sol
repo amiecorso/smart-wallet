@@ -13,6 +13,7 @@ import {CoinbaseSmartWalletFrames} from "../../../src/frames/CoinbaseSmartWallet
 import {WebAuthnProofVerifier} from "../../../src/frames/WebAuthnProofVerifier.sol";
 import {Static} from "../../CoinbaseSmartWallet/Static.sol";
 import {MockFrameOps} from "./mocks/MockFrameOps.sol";
+import {MockLeanSphincsVerifier} from "./mocks/MockLeanSphincsVerifier.sol";
 
 /// @notice Shared setup for the frames prototype: a v1 factory, the frames implementation over a mocked EIP-8141
 ///         helper, and helpers to create v1 accounts, upgrade them and sign for them.
@@ -32,6 +33,7 @@ contract CoinbaseSmartWalletFramesTest is Test {
     CoinbaseSmartWalletFactory internal factory;
     MockFrameOps internal frameOps;
     WebAuthnProofVerifier internal passkeyProofVerifier;
+    MockLeanSphincsVerifier internal leanSphincsVerifier;
     CoinbaseSmartWalletFrames internal framesImplementation;
 
     address internal bundler = makeAddr("bundler");
@@ -41,7 +43,20 @@ contract CoinbaseSmartWalletFramesTest is Test {
         factory = new CoinbaseSmartWalletFactory(address(new CoinbaseSmartWallet()));
         frameOps = new MockFrameOps({approveReverts: false});
         passkeyProofVerifier = new WebAuthnProofVerifier();
-        framesImplementation = new CoinbaseSmartWalletFrames(address(frameOps), address(passkeyProofVerifier));
+        leanSphincsVerifier = new MockLeanSphincsVerifier();
+        framesImplementation = new CoinbaseSmartWalletFrames(
+            address(frameOps), address(passkeyProofVerifier), address(leanSphincsVerifier)
+        );
+    }
+
+    /// @dev Deploys the vendored `LeanSphincs` verifier from its committed creation bytecode.
+    function _deployRealLeanSphincsVerifier() internal returns (address verifier) {
+        bytes memory creationCode = vm.parseBytes(vm.trim(vm.readFile("vendor/lean-sphincs/LeanSphincs.creation.hex")));
+        // Solidity cannot deploy bytecode held in memory.
+        assembly ("memory-safe") {
+            verifier := create(0, add(creationCode, 32), mload(creationCode))
+        }
+        assertGt(verifier.code.length, 0);
     }
 
     /// @dev Bounds a fuzzed value to a valid secp256k1 private key.
@@ -110,6 +125,15 @@ contract CoinbaseSmartWalletFramesTest is Test {
                 ownerIndex: ownerIndex, signatureData: abi.encode(_passkeyAssertion(hash))
             })
         );
+    }
+
+    /// @dev A wallet signature by the leanSPHINCS owner at `ownerIndex`: the raw leanSPHINCS signature, wrapped.
+    function _leanSphincsOwnerSignature(uint256 ownerIndex, bytes memory signature)
+        internal
+        pure
+        returns (bytes memory)
+    {
+        return abi.encode(CoinbaseSmartWallet.SignatureWrapper({ownerIndex: ownerIndex, signatureData: signature}));
     }
 
     /// @dev An unsigned v0.6 UserOperation from `sender` with zero fees, so the account needs no deposit.

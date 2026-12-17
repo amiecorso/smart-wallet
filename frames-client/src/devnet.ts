@@ -103,9 +103,14 @@ async function ordinaryFees(devnet: Devnet) {
 export async function deploy(devnet: Devnet, file: string, args: unknown[] = [], value = 0n) {
   const { abi, bytecode } = artifact(file)
   const data = abi.length ? encodeDeployData({ abi, bytecode, args }) : bytecode
+  return { abi, ...(await deployBytecode(devnet, data, value)) }
+}
+
+/** Deploys creation bytecode with an ordinary transaction from the funder. */
+export async function deployBytecode(devnet: Devnet, data: Hex, value = 0n) {
   const hash = await devnet.walletClient.sendTransaction({ data, value, ...(await ordinaryFees(devnet)) })
   const receipt = await mined(devnet, hash)
-  return { address: receipt.contractAddress as Address, hash, abi, gasUsed: receipt.gasUsed }
+  return { address: receipt.contractAddress as Address, hash, gasUsed: receipt.gasUsed }
 }
 
 /** Sends an ordinary transaction from the funder. */

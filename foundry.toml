@@ -2,8 +2,13 @@
 src = "src"
 out = "out"
 libs = ["lib"]
-# tests deploy the compiled Yul helper from its artifact
-fs_permissions = [{ access = "read", path = "./out" }]
+# tests deploy the compiled Yul helper from its artifact, the vendored leanSPHINCS verifier from its committed
+# bytecode, and read a leanSPHINCS signature fixture
+fs_permissions = [
+    { access = "read", path = "./out" },
+    { access = "read", path = "./vendor/lean-sphincs" },
+    { access = "read", path = "./test/frames/fixtures" },
+]
 
 [profile.deploy]
 optimizer = true

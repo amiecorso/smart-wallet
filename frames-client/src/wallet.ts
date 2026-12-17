@@ -7,6 +7,7 @@ import {
   concat,
   encodeAbiParameters,
   encodeFunctionData,
+  keccak256,
   parseEventLogs,
   toHex,
   type Abi,
@@ -14,8 +15,9 @@ import {
   type Hex,
 } from 'viem'
 import { sign } from 'viem/accounts'
-import { artifact, baseFee, deploy, PRIORITY_FEE_PER_GAS, send, type Devnet } from './devnet'
+import { artifact, baseFee, deploy, deployBytecode, PRIORITY_FEE_PER_GAS, send, type Devnet } from './devnet'
 import { maxFeeFor, Mode, Scope, type Frame, type FrameTx } from './frameTx'
+import { signLeanSphincs } from './proofs'
 import { passkeyAssertion, WEBAUTHN_AUTH_ABI, type Passkey } from './webauthn'
 
 export const ENTRY_POINT_V06: Address = '0x5FF137D4b0FDCD49DcA30c7CF57E578a026d2789'
@@ -27,7 +29,17 @@ const ENTRY_POINT_CREATE2_INPUT = readFileSync(
   'utf8',
 ).trim() as Hex
 
+/**
+ * Creation bytecode of the leanSPHINCS EVM verifier, built from `vendor/lean-sphincs` with its own compiler
+ * settings. The wallet calls it to check a leanSPHINCS owner's signature on a UserOperation.
+ */
+const LEANSPHINCS_VERIFIER_CREATION_CODE = readFileSync(
+  join(import.meta.dir, '..', '..', 'vendor', 'lean-sphincs', 'LeanSphincs.creation.hex'),
+  'utf8',
+).trim() as Hex
+
 export const walletAbi = artifact('CoinbaseSmartWalletFrames.sol').abi
+export const leanSphincsVerifierAbi = artifact('ILeanSphincsVerifier.sol').abi
 const factoryAbi = artifact('CoinbaseSmartWalletFactory.sol').abi
 export const entryPointAbi = artifact('IEntryPoint.sol').abi
 export const targetAbi = artifact('MockTarget.sol').abi
@@ -36,9 +48,22 @@ export const gasMeterAbi = artifact('GasMeter.sol').abi
 
 export type Stack = Awaited<ReturnType<typeof deployContracts>>
 
+/** Identifies the bytecode a stack was deployed from, so a cached stack is not reused after a contract changes. */
+const BUILD_ID = keccak256(
+  concat([
+    artifact('CoinbaseSmartWallet.sol').bytecode,
+    artifact('CoinbaseSmartWalletFactory.sol').bytecode,
+    artifact('FrameOps.yul').bytecode,
+    artifact('WebAuthnProofVerifier.sol').bytecode,
+    LEANSPHINCS_VERIFIER_CREATION_CODE,
+    artifact('CoinbaseSmartWalletFrames.sol').bytecode,
+  ]),
+)
+
 /**
  * The wallet's contracts on this chain. Deploys them on first use and remembers the addresses in `.cache/`,
- * because the two wallet implementations cost about 75 million gas to deploy.
+ * because the two wallet implementations cost about 60 million gas to deploy. Deploys them again when the
+ * contracts have changed since.
  */
 export async function deployStack(devnet: Devnet): Promise<Stack> {
   const cacheDirectory = join(import.meta.dir, '..', '.cache')
@@ -48,7 +73,7 @@ export async function deployStack(devnet: Devnet): Promise<Stack> {
       typeof value === 'string' && /^\d+n$/.test(value) ? BigInt(value.slice(0, -1)) : value,
     ) as Stack
     const stillDeployed = await devnet.publicClient.getCode({ address: cached.framesImplementation })
-    if (stillDeployed) return cached
+    if (stillDeployed && cached.buildId === BUILD_ID) return cached
   }
   const stack = await deployContracts(devnet)
   mkdirSync(cacheDirectory, { recursive: true })
@@ -67,19 +92,23 @@ async function deployContracts(devnet: Devnet) {
   const factory = await deploy(devnet, 'CoinbaseSmartWalletFactory.sol', [v1Implementation.address])
   const frameOps = await deploy(devnet, 'FrameOps.yul')
   const passkeyProofVerifier = await deploy(devnet, 'WebAuthnProofVerifier.sol')
+  const leanSphincsEvmVerifier = await deployBytecode(devnet, LEANSPHINCS_VERIFIER_CREATION_CODE)
   const framesImplementation = await deploy(devnet, 'CoinbaseSmartWalletFrames.sol', [
     frameOps.address,
     passkeyProofVerifier.address,
+    leanSphincsEvmVerifier.address,
   ])
   const gasMeter = await deploy(devnet, 'GasMeter.sol')
 
   return {
+    buildId: BUILD_ID,
     entryPoint: ENTRY_POINT_V06,
     entryPointDeployment,
     v1Implementation: v1Implementation.address,
     factory: factory.address,
     frameOps: frameOps.address,
     passkeyProofVerifier: passkeyProofVerifier.address,
+    leanSphincsEvmVerifier: leanSphincsEvmVerifier.address,
     framesImplementation: framesImplementation.address,
     gasMeter: gasMeter.address,
     deploymentGas: {
@@ -87,6 +116,7 @@ async function deployContracts(devnet: Devnet) {
       framesImplementation: framesImplementation.gasUsed,
       frameOps: frameOps.gasUsed,
       passkeyProofVerifier: passkeyProofVerifier.gasUsed,
+      leanSphincsEvmVerifier: leanSphincsEvmVerifier.gasUsed,
     },
   }
 }
@@ -177,6 +207,14 @@ export async function addressOwnerSignature(ownerIndex: bigint, privateKey: Hex,
 /** A v1 wallet signature by a passkey owner: an ABI-encoded WebAuthn assertion. */
 export function passkeyOwnerSignature(ownerIndex: bigint, passkey: Passkey, hash: Hex): Hex {
   return signatureWrapper(ownerIndex, encodeAbiParameters([WEBAUTHN_AUTH_ABI], [passkeyAssertion(passkey, hash)]))
+}
+
+/**
+ * A wallet signature by a leanSPHINCS owner: the raw signature of `hash || 0x00000000`. The wallet checks
+ * it with the leanSPHINCS EVM verifier, since a UserOperation has no proof frame.
+ */
+export function leanSphincsOwnerSignature(ownerIndex: bigint, seed: Hex, hash: Hex): Hex {
+  return signatureWrapper(ownerIndex, signLeanSphincs(seed, hash))
 }
 
 /** Submits one UserOperation through the EntryPoint, with the funder as the bundler. */

@@ -89,12 +89,19 @@ export function leanSphincsPublicKey(seed: Hex): Hex {
 }
 
 /**
+ * The leanSPHINCS signature of a 32-byte hash. The scheme signs 36-byte messages: the hash followed by
+ * four zero bytes, for a frame transaction's signature hash and for a UserOperation hash alike.
+ */
+export function signLeanSphincs(seed: Hex, hash: Hex): Hex {
+  return leanSphincsTool('sign', seed, concat([hash, '0x00000000']))
+}
+
+/**
  * Signs the transaction's signature hash with leanSPHINCS and fills the proof frame at `frameIndex` with
- * `publicKey || signature`. The scheme signs 36-byte messages: the hash followed by four zero bytes.
+ * `publicKey || signature`.
  */
 export function signLeanSphincsProof(tx: FrameTx, frameIndex: number, seed: Hex): FrameTx {
-  const message = concat([computeSigHash(tx), '0x00000000'])
-  const proof = concat([leanSphincsPublicKey(seed), leanSphincsTool('sign', seed, message)])
+  const proof = concat([leanSphincsPublicKey(seed), signLeanSphincs(seed, computeSigHash(tx))])
   return replaceFrame(tx, frameIndex, (frame) => withProof(frame, proof, LEANSPHINCS_PROOF_LENGTH))
 }
 

@@ -9,8 +9,8 @@ import {CoinbaseSmartWalletFrames} from "../../../../src/frames/CoinbaseSmartWal
 contract MockNextImplementation is CoinbaseSmartWalletFrames {
     event InitializerRan(uint256 value);
 
-    constructor(address frameOps, address passkeyProofVerifier)
-        CoinbaseSmartWalletFrames(frameOps, passkeyProofVerifier)
+    constructor(address frameOps, address passkeyProofVerifier, address leanSphincsEvmVerifier)
+        CoinbaseSmartWalletFrames(frameOps, passkeyProofVerifier, leanSphincsEvmVerifier)
     {}
 
     /// @notice An initializer that does not touch owners.

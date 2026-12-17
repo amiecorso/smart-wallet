@@ -71,7 +71,8 @@ contract ApproveFrameTransactionTest is CoinbaseSmartWalletFramesTest {
     /// @dev Uses the compiled `FrameOps.yul`, whose opcodes this EVM does not define.
     function test_approveFrameTransaction_revert_notFrameTransaction(uint256 ownerKey) public {
         address realFrameOps = _deployRealFrameOps();
-        framesImplementation = new CoinbaseSmartWalletFrames(realFrameOps, address(passkeyProofVerifier));
+        framesImplementation =
+            new CoinbaseSmartWalletFrames(realFrameOps, address(passkeyProofVerifier), address(leanSphincsVerifier));
         CoinbaseSmartWalletFrames account =
             _createUpgradedAccount(_addressAndPasskeyOwners(vm.addr(_boundPrivateKey(ownerKey))));
 
@@ -84,7 +85,9 @@ contract ApproveFrameTransactionTest is CoinbaseSmartWalletFramesTest {
     /// @dev `APPROVE` reverts, for example, when the frame's flags allow no scope.
     function test_approveFrameTransaction_revert_approvalRefused(uint256 ownerKey) public {
         MockFrameOps refusingFrameOps = new MockFrameOps({approveReverts: true});
-        framesImplementation = new CoinbaseSmartWalletFrames(address(refusingFrameOps), address(passkeyProofVerifier));
+        framesImplementation = new CoinbaseSmartWalletFrames(
+            address(refusingFrameOps), address(passkeyProofVerifier), address(leanSphincsVerifier)
+        );
         address addressOwner = vm.addr(_boundPrivateKey(ownerKey));
         CoinbaseSmartWalletFrames account = _createUpgradedAccount(_addressAndPasskeyOwners(addressOwner));
         refusingFrameOps.proveClaim(account.SECP256K1_VERIFIER(), bytes32(uint256(uint160(addressOwner))));

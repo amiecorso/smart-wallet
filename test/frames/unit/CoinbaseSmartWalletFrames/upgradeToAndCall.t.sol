@@ -16,7 +16,8 @@ contract UpgradeToAndCallTest is CoinbaseSmartWalletFramesTest {
     function setUp() public override {
         super.setUp();
         account = _createUpgradedAccount(_addressAndPasskeyOwners(addressOwner));
-        nextImplementation = new MockNextImplementation(address(frameOps), address(passkeyProofVerifier));
+        nextImplementation =
+            new MockNextImplementation(address(frameOps), address(passkeyProofVerifier), address(leanSphincsVerifier));
     }
 
     /// @notice Only an owner or the account itself may upgrade.

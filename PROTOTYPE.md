@@ -11,12 +11,13 @@ Nothing here is audited or intended for mainnet. It runs with throwaway keys and
 
 | Path | What it is |
 | --- | --- |
-| `src/frames/CoinbaseSmartWalletFrames.sol` | The implementation a v1 account upgrades to. It inherits v1 and adds `approveFrameTransaction`, a leanSPHINCS owner type and checks on later upgrades. |
+| `src/frames/CoinbaseSmartWalletFrames.sol` | The implementation a v1 account upgrades to. It inherits v1 and adds `approveFrameTransaction`, a leanSPHINCS owner type that signs frame transactions, UserOperations and ERC-1271 messages, and checks on later upgrades. |
 | `src/frames/FrameOps.yul`, `FrameOps.sol` | The four EIP-8141 instructions the wallet needs (`HASCLAIM`, `TXPARAM`, `FRAMEPARAM`, `APPROVE`). Solidity cannot emit them, so they sit in a Yul helper. |
 | `src/frames/WebAuthnProofVerifier.sol` | A stateless contract that verifies a passkey signature inside a proof frame. |
-| `script/frames/` | A minimal account and a gas meter used on the devnet, and a check of the helper's compiled bytecode. |
+| `vendor/lean-sphincs/` | The leanSPHINCS verifier contract from `ethereum/lean-sphincs`, unchanged, with its own compiler settings and its compiled bytecode. The wallet calls it to check a leanSPHINCS signature on the ERC-4337 and ERC-1271 paths. |
+| `script/frames/` | A minimal account and a gas meter used on the devnet, and checks of the helper's compiled bytecode and of the vendored verifier. |
 | `test/frames/` | Foundry tests. The frame opcodes are mocked here, because Foundry cannot execute them. |
-| `frames-client/` | TypeScript that builds, signs and sends frame transactions, and the three scripts that produced the evidence. |
+| `frames-client/` | TypeScript that builds, signs and sends frame transactions, and the four scripts that produced the evidence. |
 
 ## Status
 
@@ -26,12 +27,15 @@ Nothing here is audited or intended for mainnet. It runs with throwaway keys and
 | v1 account upgraded; calls, owner add and remove by frame transaction; ERC-4337 afterwards | Done (opcodes mocked) | Done | Done |
 | Upgrade safety checks | Done | n/a | n/a |
 | Passkey-only account gains a leanSPHINCS owner, which then sends frame transactions | Done (4337 route) | Done (both routes) | Done (both routes) |
+| The leanSPHINCS owner signs UserOperations and an ERC-1271 message | Done (real verifier, real signature) | Done | Done |
 
 "Local node" is `ethrex` built from its `hegota-devnet-0` branch (commit `0972f6a`), started in dev mode. "Public devnet" is `hegota-devnet-0`, a network of several execution clients behind one RPC endpoint; besu, erigon, nimbus and reth answered during this work.
 
 ## On the public devnet
 
-Every step below is in [`docs/frames-prototype/evidence/hegota-devnet-0/`](docs/frames-prototype/evidence/hegota-devnet-0/) with its frames and receipt. Every frame used the same execution and state gas as on the local node. Totals differ by at most 12 gas, where the keys in a transaction's data have a different number of zero bytes.
+Every step below is in [`docs/frames-prototype/evidence/hegota-devnet-0/`](docs/frames-prototype/evidence/hegota-devnet-0/) with its frames and receipt. Every frame used the same execution and state gas as on the local node. Totals differ by at most 39 gas, where the keys and hashes in a transaction's data have a different number of zero bytes.
+
+The steps ran in two sessions. Scripts 01 to 03 ran on 16 December 2026 against the implementation at commit `4dcdcad`. Script 04, the last six rows, ran on 17 December against the current implementation, which differs only in checking leanSPHINCS signatures on the ERC-4337 and ERC-1271 paths. The frame-path code is the same in both.
 
 | Step | Account | Transaction | Gas |
 | --- | --- | --- | --- |
@@ -50,6 +54,28 @@ Every step below is in [`docs/frames-prototype/evidence/hegota-devnet-0/`](docs/
 | A UserOperation signed by the passkey upgraded the account | `0x274c705CadC4f6d0aC66DECd3B8593ea14Cf0Dd1` | [`0xe9ec279a…970c6e3c`](https://dora.hegota-devnet-0.ethpandaops.io/tx/0xe9ec279a0dcfc29ccb49e715bef97e6d775fce754a88f0839dfa3fac970c6e3c) | 294,139 (UserOperation) |
 | A frame transaction signed by the passkey, through the verifier contract, added the leanSPHINCS owner | `0x274c705CadC4f6d0aC66DECd3B8593ea14Cf0Dd1` | [`0x6d6d295a…e0f421be`](https://dora.hegota-devnet-0.ethpandaops.io/tx/0x6d6d295a119e59f23b49134ec77b84f087b920736c145f8761b9b662e0f421be) | 529,828 |
 | The leanSPHINCS owner removed the passkey through a frame transaction | `0x274c705CadC4f6d0aC66DECd3B8593ea14Cf0Dd1` | [`0xb65bd425…e6082a6c`](https://dora.hegota-devnet-0.ethpandaops.io/tx/0xb65bd42587b96763ebf0e0093b82050e23a7b8469a9876439648e209e6082a6c) | 494,496 |
+| Created a v1 account whose only owner is a passkey | `0x3D369d16a5E1C11D17a1300E1add24D43D269f98` | [`0x6f18fdb8…27c0b793`](https://dora.hegota-devnet-0.ethpandaops.io/tx/0x6f18fdb8ce74b64071ff18aae17fb794a47458076e9f0807e0ae76b827c0b793) |  |
+| One UserOperation signed by the passkey upgraded the account and added the leanSPHINCS owner | `0x3D369d16a5E1C11D17a1300E1add24D43D269f98` | [`0x173c579c…7eb3ef13`](https://dora.hegota-devnet-0.ethpandaops.io/tx/0x173c579cc8dfb839ce5d75419b32687a068494a6a776f002efc545127eb3ef13) | 798,794 (752,567 UserOperation) |
+| The leanSPHINCS owner signed a UserOperation that called a contract | `0x3D369d16a5E1C11D17a1300E1add24D43D269f98` | [`0xa76ebaa7…19112299`](https://dora.hegota-devnet-0.ethpandaops.io/tx/0xa76ebaa7350b78edac9f44fbc2eaca64e86e7387596490e5e0d3e0c419112299) | 523,397 (490,979 UserOperation) |
+| The leanSPHINCS owner signed a UserOperation that removed the passkey | `0x3D369d16a5E1C11D17a1300E1add24D43D269f98` | [`0xd79842f9…6e4bbd99`](https://dora.hegota-devnet-0.ethpandaops.io/tx/0xd79842f9ebabed3f9b14c57443449c796cd4f9e16859214d1ca03ed56e4bbd99) | 447,384 (435,962 UserOperation) |
+| The leanSPHINCS owner, now the only owner, signed a UserOperation that called a contract | `0x3D369d16a5E1C11D17a1300E1add24D43D269f98` | [`0xaec6d435…f4342a92`](https://dora.hegota-devnet-0.ethpandaops.io/tx/0xaec6d435ba48455f9657a4654895998aa62e41a6b64ba94097c1db69f4342a92) | 443,288 (295,156 UserOperation) |
+| The same key signed a frame transaction that made the same call | `0x3D369d16a5E1C11D17a1300E1add24D43D269f98` | [`0xe2b8e575…df96df77`](https://dora.hegota-devnet-0.ethpandaops.io/tx/0xe2b8e575594837fefd46c383525c7f91dcfc9370bf24fc222b387b59df96df77) | 393,760 |
+
+For a UserOperation the first figure is the gas of the transaction that carried it. The figure in brackets is what the EntryPoint charged the account. For scripts 01 to 03 the table gives only the second.
+
+## A leanSPHINCS owner outside frame transactions
+
+A UserOperation or an ERC-1271 check has no proof frame, and the protocol's leanSPHINCS verifier answers only to a proof frame: EIP-8141 makes it a claim-only address on purpose, so that every such signature can later be replaced by an aggregate proof. On these two paths the wallet therefore checks the signature itself, by calling the verifier contract that `ethereum/lean-sphincs` publishes (`vendor/lean-sphincs`). The owner signs `hash || 0x00000000` on both paths, so one signer serves both.
+
+On the public devnet (`04-leansphincs-userop.json`) an account whose only owner is a leanSPHINCS key sent UserOperations, passed an ERC-1271 check and sent a frame transaction. The same contract call cost:
+
+| | UserOperation | Frame transaction |
+| --- | --- | --- |
+| Transaction gas | 443,288 | 393,760 |
+| Signature check | 86,227 gas in the EVM (one cold call, measured) | 21,300 gas, by the protocol |
+| Where the signature travels | Calldata that a contract reads | A proof frame |
+
+Nothing on the UserOperation path uses a frame feature, so it should work on a chain without frame transactions. That was not run: both networks here have them.
 
 ## How a passkey authorizes a quantum-safe signer
 
@@ -81,6 +107,7 @@ git submodule update --init --recursive
 forge build
 forge test
 python3 script/frames/check-frameops-bytecode.py
+python3 script/frames/check-leansphincs-verifier.py
 ```
 
 Devnet scripts need [Bun](https://bun.sh), Python 3, an RPC endpoint of a chain with EIP-8141 active, a funded key on it, and a checkout of [`ethereum/lean-sphincs`](https://github.com/ethereum/lean-sphincs) at commit `e03316dff00781c6e11a9ddaba15d3f6b63a87d5` for the leanSPHINCS signer:
@@ -95,23 +122,39 @@ LEAN_SPHINCS_EVM_DIR=/path/to/lean-sphincs/evm \
 ./run.sh
 ```
 
-A full run, including deploying every contract, cost the funder about 0.33 ETH on the public devnet and 0.29 ETH on the local node, at a 1 gwei priority fee. The first leanSPHINCS key generation takes about two minutes in pure Python; the result is cached under `frames-client/.cache/`.
+Scripts 01 to 03, including deploying every contract, cost the funder about 0.33 ETH on the public devnet and 0.29 ETH on the local node, at a 1 gwei priority fee. Script 04 on its own, deploying every contract again, cost 0.15 ETH. The first leanSPHINCS key generation takes about two minutes in pure Python; the result is cached under `frames-client/.cache/`.
 
 To run a local node instead, build `ethrex` from its `hegota-devnet-0` branch and start it with `ethrex --dev --network fixtures/genesis/l1-hegota.json`, with the genesis `gasLimit` raised to 200,000,000 to match the public devnet. Deploying a wallet implementation costs tens of millions of gas under EIP-8037's state pricing, more than that genesis file's 25 million block limit.
 
 ## What is real and what is not
 
-- **Real.** The frame transactions, receipts and gas figures in `evidence/hegota-devnet-0/` come from the public devnet, and those in `evidence/local-ethrex/` from a local node executing the pinned spec. The leanSPHINCS signatures are produced by the reference implementation and accepted by the node's protocol verifier. The EntryPoint is the canonical v0.6 bytecode at its canonical address.
+- **Real.** The frame transactions, receipts and gas figures in `evidence/hegota-devnet-0/` come from the public devnet, and those in `evidence/local-ethrex/` from a local node executing the pinned spec. The leanSPHINCS signatures are produced by the reference implementation and accepted by the node's protocol verifier in frame transactions, and by the vendored verifier contract in UserOperations. That contract's source is byte-for-byte the upstream file (`script/frames/check-leansphincs-verifier.py`). The EntryPoint is the canonical v0.6 bytecode at its canonical address.
 - **Mocked.** In Foundry, `MockFrameOps` answers the claim check and stands in for `APPROVE`.
 - **Software keys.** The passkey is a P-256 key held by the script, producing WebAuthn assertions in the shape v1 verifies. No browser or authenticator is involved.
 - **Bundler.** UserOperations are submitted by calling `handleOps` directly. No bundler or its simulation rules are involved.
-- **Not built.** See "Limits" below.
+- **Not built.** See "Not built, and limits of the design" below.
 
-## Limits
+## Not built, and limits of the design
 
-- The prototype has been reviewed by nobody. It follows a draft EIP that changes weekly.
-- A leanSPHINCS owner cannot sign an ERC-4337 UserOperation or an ERC-1271 message in this prototype. An account whose only owner is leanSPHINCS works only where frame transactions exist.
-- Owner changes made by frame transaction are bound to one chain. v1's cross-chain replay of owner changes is available only on the ERC-4337 path, and not for adding a leanSPHINCS owner.
-- Accounts that are an EOA delegated to the wallet (EIP-7702) are out of scope.
-- Gas limits for each frame are set by hand in the scripts. Nothing estimates them.
-- Not run: paymaster-sponsored frame transactions, atomic batches, a real bundler, a real authenticator. Each public devnet step ran once.
+These are kept apart on purpose. The first list is work nobody has done; nothing known stands in its way. The second is what a finished wallet built this way would still have to live with.
+
+### Not built or not run
+
+- **Review.** Nobody has reviewed the prototype.
+- **Gas estimation.** Gas limits for each frame are set by hand in the scripts.
+- **Cross-chain owner changes on the frame path.** A frame transaction is bound to one chain. The spec lets a proof frame prove a signature over any message, so an account could accept an owner change signed over a chain-agnostic message. That is not designed here. v1's cross-chain replay still works on the ERC-4337 path, including an upgrade that adds a leanSPHINCS owner in its initializer.
+- **Replaying `addOwnerLeanSphincs` across chains by UserOperation.** v1's list of replayable calls is not overridable, and the prototype left v1's source alone.
+- **A proof frame for a UserOperation's signature.** On a chain with frame transactions, a bundler could carry a leanSPHINCS signature in a proof frame over the UserOperation hash, and the account could check the claim instead of the signature. The wallet verifies in the EVM on every chain instead.
+- **Bundlers.** UserOperations are submitted by calling `handleOps` directly. A leanSPHINCS UserOperation carries a 5,646-byte signature and calls one more contract during validation. Whether bundlers accept and price that was not checked. The scripts use a flat `preVerificationGas`.
+- **Accounts that are an EOA delegated to the wallet** (EIP-7702).
+- **Not run:** paymaster-sponsored frame transactions, atomic batches, a real authenticator, a chain without frame transactions. Each public devnet step ran once.
+
+### Limits of the design or of the pinned spec
+
+- **A v1 account's first step cannot be a frame transaction.** Its code has no `APPROVE`. It upgrades by UserOperation or by a direct call from an address owner.
+- **Passkeys need a verifier contract.** The pinned spec has no protocol verifier for P-256, and a WebAuthn proof has to be padded to a length fixed before signing.
+- **Outside a proof frame, a leanSPHINCS signature is verified in the EVM.** The protocol verifier cannot be called from a contract. The check costs about four times as much, and the signature is calldata that an aggregate proof cannot replace.
+- **Owners live in each account on each chain.** There is no shared key registry, so there is no single place to rotate or revoke a key.
+- **Every owner is a full owner,** as in v1. Scoped keys would need a different upgrade model, because any signer that can approve execution can make the account call itself.
+- **Limits are per frame and in two dimensions,** and the signer must know each proof's length before signing. Both come from the spec.
+- **The spec is a draft** that changes weekly. Keyed nonces are reserved and unused at this revision.

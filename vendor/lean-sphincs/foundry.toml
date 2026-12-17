@@ -1,0 +1,10 @@
+# Compiler settings of ethereum/lean-sphincs (evm/foundry.toml), which its gas figures are measured with.
+[profile.default]
+src = "src"
+out = "out"
+cache_path = "cache"
+solc = "0.8.39"
+optimizer = true
+optimizer_runs = 1000000
+evm_version = "cancun"
+via_ir = true

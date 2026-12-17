@@ -1,0 +1,200 @@
+{
+  "network": "local-ethrex",
+  "chainId": "9",
+  "client": "ethrex/v33.0.0-hegota-devnet-0-0972f6abe56973b7289955389346fa4cb6d45eec/aarch64-apple-darwin/rustc-v1.98.0-nightly",
+  "recordedAt": "2026-12-17T22:44:41.706Z",
+  "what": "A leanSPHINCS owner signs ERC-4337 UserOperations and an ERC-1271 message, checked by the leanSPHINCS EVM verifier, and a frame transaction from the same account.",
+  "contracts": {
+    "buildId": "0x2db0546ec27ff229e11d055ca6909ada24ecaa2f9890787dfcda12ed8a3be157",
+    "entryPoint": "0x5FF137D4b0FDCD49DcA30c7CF57E578a026d2789",
+    "entryPointDeployment": null,
+    "v1Implementation": "0x3754cb88ff9e3a2916eaa0c6430bb9b299dfb658",
+    "factory": "0x6a04b767f15055aebffd21157d12ab12e8b764ed",
+    "frameOps": "0xa5cd4ec37dc16d03c7edc706449aaaaa6d592dd5",
+    "passkeyProofVerifier": "0xf8140b6286dbed6be8448eed7ef81e69e4b5ead4",
+    "leanSphincsEvmVerifier": "0x236996252dc966cf540a9e1d490f71bd0cdad53b",
+    "framesImplementation": "0xdd66a0c681fbc69d00d929056d55899967abcd0e",
+    "gasMeter": "0xd10154f563387caa0d65e536fda09cc8178ee07a",
+    "deploymentGas": {
+      "v1Implementation": "27891115",
+      "framesImplementation": "32655932",
+      "frameOps": "393071",
+      "passkeyProofVerifier": "14023046",
+      "leanSphincsEvmVerifier": "17966699"
+    },
+    "target": "0xdeeea509217caca34a4f42ae76b046f263b06494"
+  },
+  "leanSphincsPublicKey": "0x7dc586f4736cf1007de85e3769d2e7ea3814f33af2092823a7f05dae7779e47a480bc0c6",
+  "leanSphincsEvmVerifierGasMeasured": "86227",
+  "account": "0xdAB1a3221f7Ba3f59ea3F0bB0eadb2A410DB3245",
+  "passkeyOwner": "0xecd2d2ca91af8bed28ba444f6bafbab4ede16abdbd17ce251525c8ddf8aa9c07d330d713b01ccc732c6869f979867384cb5a18266975b2daed42fda1dcc1ff28",
+  "steps": [
+    {
+      "step": "1. created a v1 account whose only owner is a passkey",
+      "transactionHash": "0x2ffbd73af44e152615c07905f89d30546c53c45c23fbb3cfe17c9ad24e77827c",
+      "after": {
+        "implementation": "0x3754cb88Ff9e3A2916Eaa0C6430BB9b299DfB658",
+        "ownerCount": "1",
+        "ownersByIndex": [
+          "0xecd2d2ca91af8bed28ba444f6bafbab4ede16abdbd17ce251525c8ddf8aa9c07d330d713b01ccc732c6869f979867384cb5a18266975b2daed42fda1dcc1ff28"
+        ]
+      }
+    },
+    {
+      "step": "2. one UserOperation signed by the passkey upgraded the account and added the leanSPHINCS owner",
+      "userOpHash": "0xd6722ddc805b9659849ca7cd34e64e6423e0bc671cf2b3088cecbb15d4132853",
+      "hash": "0x757d16713226f0432ef12d51fe53dc44376d2b08845cac439f8e3f7dfe8e17c5",
+      "transactionGasUsed": "798794",
+      "userOpGasUsed": "752567",
+      "after": {
+        "implementation": "0xdd66a0C681fBC69D00D929056d55899967ABcd0E",
+        "ownerCount": "2",
+        "ownersByIndex": [
+          "0xecd2d2ca91af8bed28ba444f6bafbab4ede16abdbd17ce251525c8ddf8aa9c07d330d713b01ccc732c6869f979867384cb5a18266975b2daed42fda1dcc1ff28",
+          "0x7dc586f4736cf1007de85e3769d2e7ea3814f33af2092823a7f05dae7779e47a480bc0c6"
+        ]
+      }
+    },
+    {
+      "step": "3. the leanSPHINCS owner signed a UserOperation that called the target",
+      "userOpHash": "0x84b613d734978042ba132d3efc83b247fe54b9efa08eaa859e6094584a60b431",
+      "signatureBytes": 5792,
+      "hash": "0x37c54dfe48ae7d6639651e8aa3d05f1e918d1fe7ec4a2d517b79b720fdc98451",
+      "transactionGasUsed": "523358",
+      "userOpGasUsed": "491012",
+      "after": {
+        "targetDataHash": "0xfc677a5d1d5c96cc1efd4ec6688036b8b7030653c6d0ee7f0a845893d8afc980",
+        "expected": "0xfc677a5d1d5c96cc1efd4ec6688036b8b7030653c6d0ee7f0a845893d8afc980"
+      }
+    },
+    {
+      "step": "4. the leanSPHINCS owner signed a UserOperation that removed the passkey",
+      "userOpHash": "0x584e1546dc8f8a0299afbd82754d3155b351984af399edcb29742b3489fb6c5b",
+      "signatureBytes": 5792,
+      "hash": "0x86a534685ac4e2bb165cab4c2915e42d068a6056cf8dfa5107731615ce5adebe",
+      "transactionGasUsed": "447384",
+      "userOpGasUsed": "435937",
+      "after": {
+        "implementation": "0xdd66a0C681fBC69D00D929056d55899967ABcd0E",
+        "ownerCount": "1",
+        "ownersByIndex": [
+          "(removed)",
+          "0x7dc586f4736cf1007de85e3769d2e7ea3814f33af2092823a7f05dae7779e47a480bc0c6"
+        ]
+      }
+    },
+    {
+      "step": "5. the leanSPHINCS owner, now the only owner, signed a UserOperation that called the target",
+      "userOpHash": "0x96c6604cefceed98f1a1096f7aead16d4f50dc24ba5df2dd949c4922fe2aead5",
+      "signatureBytes": 5792,
+      "hash": "0x017e66ba7dcb92d93ac0588a0221dd1951c106b165e40d728e90e83a66f86c9c",
+      "transactionGasUsed": "443288",
+      "userOpGasUsed": "295152",
+      "after": {
+        "targetDataHash": "0xcc5a1a36d602086df028d120ff19bfeebf99cc916572aa8863c8b15b8bec4a99",
+        "expected": "0xcc5a1a36d602086df028d120ff19bfeebf99cc916572aa8863c8b15b8bec4a99"
+      }
+    },
+    {
+      "step": "6. the leanSPHINCS owner signed an ERC-1271 message (eth_call, no transaction)",
+      "messageHash": "0x709800bb05b7a283320c56f6d0f874cc6269f3b944b948a3bdd798f82ae8bfce",
+      "replaySafeHash": "0x0caa01f8f1f6772d39bf06cf9c9704ce433d5a30dbfebf2e2eefac451476240f",
+      "isValidSignature": "0x1626ba7e",
+      "isValidSignatureForAnotherMessage": "0xffffffff"
+    },
+    {
+      "step": "7. the same key signed a frame transaction from the same account",
+      "transactionHash": "0x77a2d134cb86a77158c117148acb923c1d9bcef8b35862a225db8593d62beece",
+      "signatureHash": "0x29e1226b8fe69f4ba6ad8b6d6495327d3a6473b39c37e64c108c79ef1e2a5028",
+      "encodedBytes": 6011,
+      "intrinsicGas": "105929",
+      "maxGas": "693760",
+      "transaction": {
+        "chainId": "9",
+        "sender": "0xdAB1a3221f7Ba3f59ea3F0bB0eadb2A410DB3245",
+        "nonce": "1",
+        "maxFeeWei": "693760009712640",
+        "maxPriorityFeePerGasWei": "1000000000",
+        "frames": [
+          {
+            "index": 0,
+            "mode": "PROOF",
+            "flags": 0,
+            "target": "0x00000000000000000000000000000000000081a3",
+            "executionGasLimit": "21300",
+            "stateGasLimit": "0",
+            "value": "0",
+            "dataBytes": 5746,
+            "data": "0xddffdc49f0d012639222380ea344a409d27d7026ff67238e48e63a7a2628a93a00000000000000000000000000000000000000000000000000000000000000007dc586f4736cf1007de85e3769d2e7ea3814f33af2092823a7f05dae7779e47a480bc0c61c4344568cb400a5e8d2bfe2614dd5e7c3c28f57bd66f20157bef4db30144a25b474343e609804475804bf2868fe98e4692e0ee023391bda1f4e7ee22daa49fb2ff65afd46b003a8af1ba494ab3d83bead45dd309bfb032a7e14b4dba7da00c32f47d3…"
+          },
+          {
+            "index": 1,
+            "mode": "VERIFY",
+            "flags": 3,
+            "target": "(sender)",
+            "executionGasLimit": "40000",
+            "stateGasLimit": "0",
+            "value": "0",
+            "dataBytes": 36,
+            "data": "0x19c00bb10000000000000000000000000000000000000000000000000000000000000001"
+          },
+          {
+            "index": 2,
+            "mode": "SENDER",
+            "flags": 0,
+            "target": "0xdeeea509217caca34a4f42ae76b046f263b06494",
+            "executionGasLimit": "80000",
+            "stateGasLimit": "300000",
+            "value": "0",
+            "dataBytes": 100,
+            "data": "0xab62f0e1000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000176672616d65207478206279206c65616e535048494e4353000000000000000000"
+          }
+        ]
+      },
+      "receipt": {
+        "type": "0x6",
+        "status": "0x1",
+        "cumulativeGasUsed": "0x60220",
+        "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "logs": [],
+        "transactionHash": "0x77a2d134cb86a77158c117148acb923c1d9bcef8b35862a225db8593d62beece",
+        "transactionIndex": "0x0",
+        "from": "0xdab1a3221f7ba3f59ea3f0bb0eadb2a410db3245",
+        "to": null,
+        "contractAddress": null,
+        "gasUsed": "0x60220",
+        "effectiveGasPrice": "0x3b9aca07",
+        "blockHash": "0xfb24303674c880fb79cf6b616553da14e9c65e6b6ead78e79d1c7838949756ba",
+        "blockNumber": "0xb26d",
+        "payer": "0xdab1a3221f7ba3f59ea3f0bb0eadb2a410db3245",
+        "frameReceipts": [
+          {
+            "status": "0x1",
+            "gasUsed": "0x5334",
+            "executionGasUsed": "0x5334",
+            "stateGasUsed": "0x0",
+            "logs": []
+          },
+          {
+            "status": "0x1",
+            "gasUsed": "0x4240",
+            "executionGasUsed": "0x4240",
+            "stateGasUsed": "0x0",
+            "logs": []
+          },
+          {
+            "status": "0x1",
+            "gasUsed": "0x6f24",
+            "executionGasUsed": "0x6f24",
+            "stateGasUsed": "0x0",
+            "logs": []
+          }
+        ]
+      },
+      "after": {
+        "targetDataHash": "0x780b8141add6d507c6aabe2ff7cd1b2df6b2d7d318e8169bb629bcdc6a155a4f",
+        "expected": "0x780b8141add6d507c6aabe2ff7cd1b2df6b2d7d318e8169bb629bcdc6a155a4f"
+      }
+    }
+  ]
+}
